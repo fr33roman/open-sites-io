@@ -937,3 +937,73 @@ button { cursor: pointer; }
   .tja-promo__slide img, .tja-promo__img,
   .tja-promo__slide:not(.tja-promo__slide--video) img { object-fit: contain; object-position: 50% 50%; }
 }
+
+/* ==========================================================================
+   30.11 вечер — 7 правок Романа
+   ========================================================================== */
+/* 3. один вид плюса во всех «Подробнее»: красный кружок, тонкий крестик */
+.tja-plus, .tja-fmt__go span:last-child {
+  flex: none; display: inline-block; width: 24px; height: 24px; border-radius: 50%; font-size: 0; color: #FFFFFF;
+  background: linear-gradient(currentColor, currentColor) center / 10px 1.5px no-repeat, linear-gradient(currentColor, currentColor) center / 1.5px 10px no-repeat, var(--red);
+  transition: transform 0.3s var(--ease-spring);
+}
+.tja-cta .tja-plus { margin-left: 10px; vertical-align: middle; }
+.tja-cta:hover .tja-plus { transform: rotate(90deg); }
+/* 4. плюс на карточке педагога меньше и тоньше (нажимается вся карточка) */
+.tja-team-item__open {
+  top: 0; right: 0; width: 44px; height: 44px; min-width: 0; min-height: 0; padding: 0; border: 0; background: none; font-size: 0; color: var(--ink);
+  display: grid; place-items: center; /* зона нажатия 44 px, виден только кружок 30 px */
+}
+.tja-team-item__open::after {
+  content: ""; width: 30px; height: 30px; border-radius: 50%; border: 1px solid var(--line-strong); transition: background-color 0.2s ease;
+  background: linear-gradient(currentColor, currentColor) center / 10px 1.5px no-repeat, linear-gradient(currentColor, currentColor) center / 1.5px 10px no-repeat, rgba(255, 255, 255, 0.94);
+}
+.tja-team-item:hover .tja-team-item__open { background: none; border: 0; color: #FFFFFF; }
+.tja-team-item:hover .tja-team-item__open::after { background-color: var(--red); border-color: var(--red); }
+/* 5. путь ученика: кружки краснеют по очереди, последний подсвечивается, затем заново (идёт, пока блок на экране) */
+.tja-steps.is-live .tja-step:nth-child(1) .tja-step__n { animation: tjaStepA 7s ease-in-out infinite; }
+.tja-steps.is-live .tja-step:nth-child(2) .tja-step__n { animation: tjaStepB 7s ease-in-out infinite; }
+.tja-steps.is-live .tja-step:nth-child(3) .tja-step__n { animation: tjaStepC 7s ease-in-out infinite; }
+.tja-steps.is-live .tja-step:nth-child(4) .tja-step__n { animation: tjaStepD 7s ease-in-out infinite; }
+@keyframes tjaStepA { 0%, 96%, 100% { background: #FFFFFF; border-color: var(--ink); color: var(--ink); } 5%, 90% { background: var(--red-dark); border-color: var(--red-dark); color: #FFFFFF; } }
+@keyframes tjaStepB { 0%, 18%, 96%, 100% { background: #FFFFFF; border-color: var(--ink); color: var(--ink); } 24%, 90% { background: var(--red-dark); border-color: var(--red-dark); color: #FFFFFF; } }
+@keyframes tjaStepC { 0%, 37%, 96%, 100% { background: #FFFFFF; border-color: var(--ink); color: var(--ink); } 43%, 90% { background: var(--red-dark); border-color: var(--red-dark); color: #FFFFFF; } }
+@keyframes tjaStepD {
+  0%, 56%, 96%, 100% { background: #FFFFFF; border-color: var(--ink); color: var(--ink); box-shadow: 0 0 0 0 rgba(252, 3, 4, 0); }
+  62% { background: var(--red-dark); border-color: var(--red-dark); color: #FFFFFF; box-shadow: 0 0 0 0 rgba(252, 3, 4, 0.45); }
+  76% { background: var(--red); border-color: var(--red); color: #FFFFFF; box-shadow: 0 0 0 9px rgba(252, 3, 4, 0.16), 0 6px 20px -2px rgba(252, 3, 4, 0.6); }
+  90% { background: var(--red-dark); border-color: var(--red-dark); color: #FFFFFF; box-shadow: 0 0 0 0 rgba(252, 3, 4, 0); }
+}
+/* 7. компьютер: буквы первого экрана двигаются живее и по очереди слегка подсвечиваются */
+@media (min-width: 1061px) {
+  @keyframes tjaDrift2 { 0% { transform: translate3d(-10px, 12px, 0) rotate(-8deg); } 100% { transform: translate3d(26px, -30px, 0) rotate(9deg); } }
+  @keyframes tjaLitInk { 0%, 16%, 100% { color: rgba(0, 0, 0, 0.045); } 8% { color: rgba(0, 0, 0, 0.13); } }
+  @keyframes tjaLitRed { 0%, 16%, 100% { color: rgba(252, 3, 4, 0.075); } 8% { color: rgba(252, 3, 4, 0.24); } }
+  .tja-drift-char { animation: tjaDrift2 9s ease-in-out infinite alternate, tjaLitInk 12.6s ease-in-out infinite; }
+  .tja-drift-char--red { animation-name: tjaDrift2, tjaLitRed; }
+  .tja-drift-char:nth-child(1) { animation-duration: 7s, 12.6s; animation-delay: 0s, 0s; }
+  .tja-drift-char:nth-child(2) { animation-duration: 9.5s, 12.6s; animation-delay: 0s, 1.8s; }
+  .tja-drift-char:nth-child(3) { animation-duration: 8s, 12.6s; animation-delay: 0s, 9s; }
+  .tja-drift-char:nth-child(4) { animation-duration: 10.5s, 12.6s; animation-delay: 0s, 3.6s; }
+  .tja-drift-char:nth-child(5) { animation-duration: 8.5s, 12.6s; animation-delay: 0s, 7.2s; }
+  .tja-drift-char:nth-child(6) { animation-duration: 11s, 12.6s; animation-delay: 0s, 5.4s; }
+  .tja-drift-char:nth-child(7) { animation-duration: 7.5s, 12.6s; animation-delay: 0s, 10.8s; }
+}
+@media (max-width: 720px) {
+  /* 1. телефон: пункты стоят списком — точка у каждого, строки чуть свободнее */
+  .tja-lead li { display: block; margin: 0 0 5px; }
+  .tja-lead li:last-child { margin-bottom: 0; }
+  .tja-lead li::after, .tja-lead li:not(:last-child)::after { content: ""; display: inline-block; width: 7px; height: 7px; margin: 0 0 2px 10px; border-radius: 50%; background: var(--red); }
+  /* 2. телефон: иллюстрация компактнее на ~17 % — срезаны поля сверху и снизу */
+  .tja-promo__frame { height: auto; aspect-ratio: 1080 / 1120; }
+  .tja-promo__slide img, .tja-promo__img,
+  .tja-promo__slide:not(.tja-promo__slide--video) img { object-fit: cover; object-position: 50% 68%; }
+  /* 4. телефон: Тамаре больше места и крупнее текст */
+  .tja-about { grid-template-columns: 100px minmax(0, 1fr); gap: 16px; margin-bottom: 24px; padding: 6px 0 4px; }
+  .tja-founder__photo { width: 100px; height: 126px; border-radius: 50px 50px 14px 14px; }
+  .tja-about__body { gap: 9px; }
+  .tja-about__name { font-size: 1.55rem; }
+  .tja-about__p { font-size: 1.02rem; line-height: 1.45; }
+  .tja-team-item__open { top: -4px; right: -4px; }
+  .tja-team-item__open::after { width: 26px; height: 26px; background-size: 9px 1.5px, 1.5px 9px, auto; }
+}

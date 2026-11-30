@@ -773,6 +773,53 @@
     window.addEventListener('resize', function () { if (window.innerWidth > 1320) closeMenu(); });
   }
 
+  /* 30.11: путь ученика — кружки краснеют по очереди только пока блок на экране */
+  var stepsBox = document.querySelector('.tja-steps');
+  if (stepsBox && !reducedMotion && 'IntersectionObserver' in window) {
+    new IntersectionObserver(function (en) { stepsBox.classList.toggle('is-live', en[0].isIntersecting); }, { threshold: 0.3 }).observe(stepsBox);
+  }
+
+  /* 30.11: телефон — ленты «Форматы», «О школе», «Статьи» сами медленно едут вбок (туда и обратно);
+     палец останавливает ход, через 3,5 с покоя лента едет дальше. Работает только пока лента на экране. */
+  if (!reducedMotion && 'IntersectionObserver' in window) {
+    var autoTracks = document.querySelectorAll('.tja-formats, #about [data-lent-track], .tja-blog');
+    for (var at = 0; at < autoTracks.length; at++) {
+      (function (track) {
+        var SPEED = 24; /* пикселей в секунду */
+        var dir = 1, pos = 0, last = 0, raf = 0, visible = false, held = false, resumeT = 0;
+        function max() { return track.scrollWidth - track.clientWidth; }
+        function stop() {
+          if (raf) { cancelAnimationFrame(raf); raf = 0; }
+          track.style.scrollSnapType = '';
+        }
+        function frame(t) {
+          raf = 0;
+          if (!visible || held || document.hidden || !phoneMq.matches || max() < 8) { stop(); return; }
+          var dt = Math.min(64, t - (last || t)); last = t;
+          pos += dir * SPEED * dt / 1000;
+          if (pos >= max()) { pos = max(); dir = -1; }
+          else if (pos <= 0) { pos = 0; dir = 1; }
+          track.scrollLeft = pos;
+          raf = requestAnimationFrame(frame);
+        }
+        function start() {
+          if (raf || !visible || held || !phoneMq.matches) return;
+          track.style.scrollSnapType = 'none'; /* с «прилипанием» плавный ход невозможен */
+          pos = track.scrollLeft; last = 0;
+          raf = requestAnimationFrame(frame);
+        }
+        function hold() { held = true; clearTimeout(resumeT); stop(); }
+        function release() { clearTimeout(resumeT); resumeT = setTimeout(function () { held = false; start(); }, 3500); }
+        track.addEventListener('touchstart', hold, { passive: true });
+        track.addEventListener('touchend', release, { passive: true });
+        track.addEventListener('touchcancel', release, { passive: true });
+        track.addEventListener('wheel', function () { hold(); release(); }, { passive: true });
+        document.addEventListener('visibilitychange', function () { if (!document.hidden) start(); });
+        new IntersectionObserver(function (en) { visible = en[0].isIntersecting; if (visible) start(); else stop(); }, { threshold: 0.35 }).observe(track);
+      })(autoTracks[at]);
+    }
+  }
+
   /* --------------------------------------------------------------------------
      7. МЯГКОЕ ПОЯВЛЕНИЕ БЛОКОВ: прячем только то, что ниже экрана на момент загрузки
      -------------------------------------------------------------------------- */
