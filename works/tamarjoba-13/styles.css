@@ -1007,3 +1007,11 @@ button { cursor: pointer; }
   .tja-team-item__open { top: -4px; right: -4px; }
   .tja-team-item__open::after { width: 26px; height: 26px; background-size: 9px 1.5px, 1.5px 9px, auto; }
 }
+
+/* 30.11 поздно, слово Романа: на компьютере иллюстрация не обрезается — рамка по пропорции картинки, чуть больше, чем на телефоне */
+@media (min-width: 1061px) {
+  .tja-hero__stage .tja-promo { height: auto; align-items: flex-start; }
+  .tja-promo__frame { flex: 1 1 auto; min-height: 0; height: auto; aspect-ratio: 1080 / 1180; }
+  .tja-promo__slide img, .tja-promo__img,
+  .tja-promo__slide:not(.tja-promo__slide--video) img { object-fit: cover; object-position: 50% 66%; }
+}

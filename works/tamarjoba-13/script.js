@@ -159,7 +159,18 @@
     { geo: 'გამარჯობა', tr: 'Гамарджоба · Здравствуйте!', freq: 523.25, audio: 'audio/gamarjoba.mp3' },
     { geo: 'როგორ ხარ?', tr: 'Рогор хар · Как дела?', freq: 587.33, audio: 'audio/rogor-khar.mp3' },
     { geo: 'მადლობა', tr: 'Мадлоба · Спасибо!', freq: 659.25, audio: 'audio/madloba.mp3' },
-    { geo: 'საქართველო', tr: 'Сакартвело · Грузия!', freq: 698.46, audio: 'audio/sakartvelo.mp3' }
+    { geo: 'საქართველო', tr: 'Сакартвело · Грузия!', freq: 698.46, audio: 'audio/sakartvelo.mp3' },
+    /* 30.11: ещё 10 самых частых слов (слово Романа) */
+    { geo: 'კი', tr: 'Ки · Да', freq: 523.25, audio: 'audio/ki.mp3' },
+    { geo: 'არა', tr: 'Ара · Нет', freq: 587.33, audio: 'audio/ara.mp3' },
+    { geo: 'გთხოვთ', tr: 'Гтховт · Пожалуйста', freq: 659.25, audio: 'audio/gtkhovt.mp3' },
+    { geo: 'არაფრის', tr: 'Арафрис · Не за что', freq: 698.46, audio: 'audio/arafris.mp3' },
+    { geo: 'ბოდიში', tr: 'Бодиши · Извините', freq: 523.25, audio: 'audio/bodishi.mp3' },
+    { geo: 'კარგად', tr: 'Каргад · Хорошо', freq: 587.33, audio: 'audio/kargad.mp3' },
+    { geo: 'რა ღირს?', tr: 'Ра гирс · Сколько стоит?', freq: 659.25, audio: 'audio/ra-ghirs.mp3' },
+    { geo: 'მიყვარხარ', tr: 'Миквархар · Люблю тебя', freq: 698.46, audio: 'audio/miqvarkhar.mp3' },
+    { geo: 'გაუმარჯოს!', tr: 'Гаумарджос · Будем здоровы!', freq: 523.25, audio: 'audio/gaumarjos.mp3' },
+    { geo: 'ნახვამდის', tr: 'Нахвамдис · До свидания!', freq: 587.33, audio: 'audio/nakhvamdis.mp3' }
   ];
   // озвучка — временный голос Microsoft (ka-GE-EkaNeural, 04.11); потом заменить записью голоса Тамары с теми же именами файлов
   var greetIdx = 0, greetHeard = false, greetSound = null;
