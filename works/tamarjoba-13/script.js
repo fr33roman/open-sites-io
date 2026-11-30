@@ -420,10 +420,11 @@
     if (MODALS[k]) openByKey(k, null, { noPush: true });
   });
   /* страница открыта по адресу окна: #test, #shop */
-  (function () {
+  /* отложено до конца скрипта: блок теста ниже ещё не подключил запуск, иначе окно теста открывалось пустым */
+  setTimeout(function () {
     var k0 = location.hash.slice(1);
     if (MODALS[k0]) openByKey(k0, null, { noPush: true });
-  })();
+  }, 0);
 
   /* окно педагога */
   var drawerBadge = document.getElementById('tja-drawer-badge');
@@ -804,11 +805,12 @@
   (function () {
     var T = window.TJA_TEST;
     var card = document.getElementById('tja-lvl');
-    if (!T || !card) return;
+    if (!T || !card || !T.parts) return;
     var quiz = document.getElementById('tja-lvl-quiz');
     var res = document.getElementById('tja-lvl-res');
-    var Q = T.questions, N = Q.length;
-    var idx = 0, score = 0, locked = false, active = false, timer = 0;
+    var P = T.parts;
+    var pi = 0, qi = 0, partScore = 0, total = 0, answered = 0;
+    var locked = false, active = false, timer = 0;
     var body, bar, cnt, partEl, skipBtn, built = false;
 
     function sizeTo(fn) {
@@ -834,7 +836,7 @@
       top.appendChild(partEl); top.appendChild(cnt);
       var track = el('div', 'tja-lvl__bar');
       track.setAttribute('role', 'progressbar');
-      track.setAttribute('aria-valuemin', '0'); track.setAttribute('aria-valuemax', String(N));
+      track.setAttribute('aria-valuemin', '0');
       bar = el('i'); track.appendChild(bar);
       body = el('div', 'tja-lvl__qb');
       body.setAttribute('aria-live', 'polite');
@@ -846,27 +848,29 @@
     }
 
     function render(i) {
-      var q = Q[i];
-      partEl.textContent = q.part;
-      cnt.textContent = 'Вопрос ' + (i + 1) + ' из ' + N;
-      bar.style.width = (i / N * 100) + '%';
+      var Qs = P[pi].questions, q = Qs[i], M = Qs.length;
+      partEl.textContent = P[pi].name;
+      cnt.textContent = 'Вопрос ' + (i + 1) + ' из ' + M;
+      bar.style.width = (i / M * 100) + '%';
+      bar.parentNode.setAttribute('aria-valuemax', String(M));
       bar.parentNode.setAttribute('aria-valuenow', String(i));
       body.innerHTML = '';
-      body.appendChild(el('span', 'tja-lvl__task', 'Заполните пропуск'));
-      var ph = el('p', 'tja-lvl__q');
-      ph.lang = 'ka';
-      var parts = q.q.split('___');
-      for (var k = 0; k < parts.length; k++) {
-        ph.appendChild(document.createTextNode(parts[k]));
-        if (k < parts.length - 1) ph.appendChild(el('span', 'tja-lvl__gap'));
+      body.appendChild(el('span', 'tja-lvl__task', q.title));
+      if (q.q) {
+        var ph = el('p', 'tja-lvl__q');
+        ph.lang = 'ka';
+        var chunks = q.q.split(/_{2,}/);
+        for (var k = 0; k < chunks.length; k++) {
+          ph.appendChild(document.createTextNode(chunks[k]));
+          if (k < chunks.length - 1) ph.appendChild(el('span', 'tja-lvl__gap'));
+        }
+        body.appendChild(ph);
       }
-      body.appendChild(ph);
-      body.appendChild(el('p', 'tja-lvl__hint', q.hint));
       var list = el('div', 'tja-lvl__opts');
       for (var o = 0; o < q.options.length; o++) {
         var b = el('button', 'tja-lvl__opt', q.options[o]);
         b.type = 'button';
-        b.lang = 'ka';
+        if (/[Ⴀ-ჿ]/.test(q.options[o])) b.lang = 'ka'; else b.classList.add('is-ru');
         b.setAttribute('data-i', String(o));
         b.addEventListener('click', function (e) { answer(+e.currentTarget.getAttribute('data-i')); });
         list.appendChild(b);
@@ -880,9 +884,10 @@
       if (locked || !active) return;
       locked = true;
       skipBtn.disabled = true;
-      var q = Q[idx];
+      var q = P[pi].questions[qi];
       var ok = choice === q.answer;
-      if (ok) score++;
+      answered++;
+      if (ok) { partScore++; total++; }
       var opts = body.querySelectorAll('.tja-lvl__opt');
       for (var i = 0; i < opts.length; i++) {
         opts[i].disabled = true;
@@ -892,9 +897,10 @@
       }
       if (choice >= 0) {
         var gaps = body.querySelectorAll('.tja-lvl__gap');
-        var pieces = q.options[choice].split(' … ');
-        for (var g = 0; g < gaps.length; g++) {
-          gaps[g].textContent = pieces[g] || pieces[0];
+        var pieces = q.options[choice].split(/\s*\.\.\.\s*/);
+        var fillIt = (gaps.length === 1 && pieces.length === 1) || (gaps.length > 1 && pieces.length === gaps.length);
+        for (var g = 0; fillIt && g < gaps.length; g++) {
+          gaps[g].textContent = pieces[g];
           gaps[g].classList.add('is-filled', ok ? 'is-right' : 'is-wrong');
         }
       }
@@ -903,30 +909,55 @@
     }
 
     function next() {
-      idx++;
-      bar.style.width = (idx / N * 100) + '%';
-      if (idx >= N) { showResult(); return; }
+      var M = P[pi].questions.length;
+      qi++;
+      bar.style.width = (qi / M * 100) + '%';
+      if (qi >= M) { endPart(); return; }
+      swap(function () { render(qi); });
+    }
+
+    function swap(fn) {
       body.classList.add('is-out');
       timer = setTimeout(function () {
-        render(idx);
+        fn();
         body.classList.remove('is-out');
         body.classList.add('is-in');
         setTimeout(function () { body.classList.remove('is-in'); }, 400);
       }, reducedMotion ? 0 : 220);
     }
 
+    function endPart() {
+      var M = P[pi].questions.length;
+      if (partScore >= T.passMin && pi < P.length - 1) {
+        var msg = 'Часть пройдена: ' + partScore + ' из ' + M + '. Дальше — ' + P[pi + 1].name;
+        swap(function () {
+          body.innerHTML = '';
+          body.appendChild(el('p', 'tja-lvl__pass', msg));
+          skipBtn.disabled = true;
+          timer = setTimeout(function () {
+            pi++; qi = 0; partScore = 0;
+            measure();
+            body.classList.add('is-in');
+            setTimeout(function () { body.classList.remove('is-in'); }, 400);
+          }, 1200);
+        });
+        return;
+      }
+      showResult(partScore >= T.passMin ? T.final : { name: P[pi].name, group: P[pi].group });
+    }
+
     function measure() {
-      /* карточка держит высоту самого длинного вопроса — окно не прыгает */
+      /* карточка держит высоту самого высокого вопроса текущей части — окно не прыгает */
       quiz.style.minHeight = '';
-      var keep = idx, mx = 0;
-      for (var i = 0; i < N; i++) { render(i); mx = Math.max(mx, quiz.offsetHeight); }
+      var keep = qi, mx = 0, Qs = P[pi].questions;
+      for (var i = 0; i < Qs.length; i++) { render(i); mx = Math.max(mx, quiz.offsetHeight); }
       quiz.style.minHeight = mx + 'px';
       render(keep);
     }
 
     function start() {
       clearTimeout(timer);
-      idx = 0; score = 0; active = true;
+      pi = 0; qi = 0; partScore = 0; total = 0; answered = 0; active = true;
       if (!built) build();
       card.style.height = '';
       res.hidden = true; quiz.hidden = false;
@@ -934,19 +965,13 @@
       measure();
       if (document.fonts && document.fonts.ready) {
         document.fonts.ready.then(function () {
-          if (active && !quiz.hidden && idx === 0 && !locked) { card.style.height = ''; measure(); }
+          if (active && !quiz.hidden && qi === 0 && pi === 0 && !locked) { card.style.height = ''; measure(); }
         });
       }
     }
     function stop() { clearTimeout(timer); active = false; }
     testStart = start;
     testStop = stop;
-
-    function pick(sc) {
-      var L = T.levels;
-      for (var i = 0; i < L.length; i++) if (sc >= L[i].min) return L[i];
-      return L[L.length - 1];
-    }
 
     function lnk(cls, text, fn) {
       var b = el('button', cls, text);
@@ -961,9 +986,10 @@
       for (var i = 0; i < all.length; i++) all[i].classList.toggle('is-yours', all[i].getAttribute('data-step') === step);
     }
 
-    function showResult() {
+    function showResult(L) {
       active = false;
-      var L = pick(score);
+      var course = T.courses[L.group];
+      var score = total, N = answered;
       sizeTo(function () {
         quiz.hidden = true; res.hidden = false;
         card.setAttribute('data-state', 'result');
@@ -977,23 +1003,23 @@
         info.appendChild(el('span', 'tja-lvl__tag', 'Тест завершён'));
         var h = el('h3', 'tja-lvl__level');
         h.appendChild(document.createTextNode('Ваш уровень: '));
-        h.appendChild(el('em', null, L.level));
+        h.appendChild(el('em', null, L.name));
         info.appendChild(h);
         info.appendChild(el('p', 'tja-lvl__score', 'Результат: ' + score + ' из ' + N));
-        info.appendChild(el('p', 'tja-lvl__text', L.text));
+        info.appendChild(el('p', 'tja-lvl__text', course.text));
         var acts = el('div', 'tja-lvl__acts');
-        acts.appendChild(lnk('tja-cta tja-cta--red', 'Перейти к курсу ' + L.course, function () { openByKey('fmt-online', null); markStep(L.step); }));
-        acts.appendChild(lnk('tja-cta tja-cta--ghost', 'Записаться в группу ' + L.course, function () { selectCourseAndScroll('Онлайн-группы'); }));
+        acts.appendChild(lnk('tja-cta tja-cta--red', 'Перейти к курсу ' + L.group, function () { openByKey('fmt-online', null); markStep(course.step); }));
+        acts.appendChild(lnk('tja-cta tja-cta--ghost', 'Записаться в группу ' + L.group, function () { selectCourseAndScroll('Онлайн-группы'); }));
         info.appendChild(acts);
         var more = el('div', 'tja-lvl__more');
-        if (L.level === 'A1 часть 1') more.appendChild(lnk('tja-lvl__lnk', 'Начать с видеокурса «Алфавит»', function () { openByKey('fmt-video', null); }));
+        if (L.name === 'A1 часть 1') more.appendChild(lnk('tja-lvl__lnk', 'Начать с видеокурса «Алфавит»', function () { openByKey('fmt-video', null); }));
         more.appendChild(lnk('tja-lvl__lnk', 'Индивидуально', function () { openByKey('fmt-indiv', null); }));
         more.appendChild(lnk('tja-lvl__lnk', 'Пройти ещё раз', start));
         info.appendChild(more);
         res.appendChild(info);
         requestAnimationFrame(function () { requestAnimationFrame(function () {
           var fg = res.querySelector('.tja-lvl__ring-fg');
-          if (fg) fg.setAttribute('stroke-dashoffset', (C * (1 - score / N)).toFixed(1));
+          if (fg) fg.setAttribute('stroke-dashoffset', (C * (1 - (N ? score / N : 0))).toFixed(1));
         }); });
       });
     }
