@@ -1015,3 +1015,120 @@ button { cursor: pointer; }
   .tja-promo__slide img, .tja-promo__img,
   .tja-promo__slide:not(.tja-promo__slide--video) img { object-fit: cover; object-position: 50% 66%; }
 }
+
+/* ==========================================================================
+   11.12 — акции и события, видеоотзывы, отзывы из переписки, окно просмотра
+   ========================================================================== */
+/* ---------- Акции и события (данные — akcii.js) ---------- */
+.tja-akcii[hidden] { display: none; }
+.tja-akcii__list { display: grid; gap: 20px; grid-template-columns: 1fr; }
+.tja-akcii__list--n2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.tja-akcii__list--n3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.tja-akc { position: relative; overflow: hidden; display: flex; flex-direction: column; align-items: flex-start; gap: 12px;
+  padding: 30px 32px 30px; border-radius: var(--radius-xl); background: var(--ink); color: #FFFFFF; isolation: isolate; }
+.tja-akc::before { content: ""; position: absolute; inset: auto -60px -90px auto; width: 260px; height: 260px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(252, 3, 4, 0.55), rgba(252, 3, 4, 0) 70%); z-index: -1; transition: transform 0.6s var(--ease-spring); }
+.tja-akc:nth-child(2n) { background: var(--red); }
+.tja-akc:nth-child(2n)::before { background: radial-gradient(circle, rgba(0, 0, 0, 0.32), rgba(0, 0, 0, 0) 70%); }
+.tja-akc:hover::before { transform: scale(1.18); }
+.tja-akc__tag { display: inline-flex; padding: 6px 13px; border-radius: var(--radius-pill); background: #FFFFFF; color: var(--red-dark);
+  font-size: 0.74rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; }
+.tja-akc:nth-child(2n) .tja-akc__tag { color: var(--ink); }
+.tja-akc__title { margin: 4px 0 0; font-size: clamp(1.3rem, 2.1vw, 1.7rem); font-weight: 800; line-height: 1.18; letter-spacing: -0.01em; max-width: 22ch; }
+.tja-akc__text { margin: 0; font-size: 1rem; line-height: 1.55; color: rgba(255, 255, 255, 0.86); max-width: 46ch; }
+.tja-akc__btn { margin-top: auto; display: inline-flex; align-items: center; gap: 10px; min-height: 46px; padding: 0 22px; border-radius: var(--radius-pill);
+  background: #FFFFFF; color: var(--ink); font-weight: 800; font-size: 0.95rem; text-decoration: none; transition: transform 0.25s var(--ease-spring), box-shadow 0.25s; }
+.tja-akc__text + .tja-akc__btn, .tja-akc__title + .tja-akc__btn { margin-top: 10px; }
+.tja-akc__btn:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25); }
+.tja-akc__arrow { color: var(--red); transition: transform 0.25s var(--ease-spring); }
+.tja-akc__btn:hover .tja-akc__arrow { transform: translateX(4px); }
+
+/* ---------- Видеоотзывы ---------- */
+.tja-vrev { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 300px) minmax(0, 615px); justify-content: center; gap: 22px; margin-bottom: 44px; }
+.tja-vrev__item { position: relative; margin: 0; aspect-ratio: 9 / 16; border-radius: var(--radius-lg); overflow: hidden; background: #111;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.14); }
+.tja-vrev__video { display: block; width: 100%; height: 100%; object-fit: cover; background: #111; }
+.tja-vrev__item--wide { aspect-ratio: auto; }
+.tja-vrev__play { position: absolute; inset: 0; display: grid; place-items: center; border: 0; padding: 0; cursor: pointer;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0) 55%, rgba(0, 0, 0, 0.45)); transition: opacity 0.3s; }
+.tja-vrev__play span { width: 74px; height: 74px; border-radius: 50%; background: var(--red); box-shadow: 0 0 0 10px rgba(252, 3, 4, 0.22);
+  display: grid; place-items: center; transition: transform 0.3s var(--ease-spring), box-shadow 0.3s; }
+.tja-vrev__play span::before { content: ""; margin-left: 6px; border-style: solid; border-width: 13px 0 13px 21px; border-color: transparent transparent transparent #FFFFFF; }
+.tja-vrev__play:hover span { transform: scale(1.08); box-shadow: 0 0 0 16px rgba(252, 3, 4, 0.18); }
+.tja-vrev__item.is-playing .tja-vrev__play { opacity: 0; pointer-events: none; }
+
+/* ---------- Отзывы из переписки ---------- */
+.tja-shots { margin-bottom: 44px; }
+.tja-shots__head { display: flex; align-items: center; gap: 16px; margin-bottom: 18px; }
+.tja-shots__title { margin: 0; font-size: 1.25rem; font-weight: 800; }
+.tja-shots__track { display: flex; gap: 14px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none;
+  -webkit-overflow-scrolling: touch; padding: 4px 2px 18px; }
+.tja-shots__track::-webkit-scrollbar { display: none; }
+.tja-shots__item { flex: 0 0 auto; height: 360px; padding: 0; border: 1px solid var(--line); border-radius: var(--radius-md); overflow: hidden;
+  background: var(--bg); cursor: zoom-in; scroll-snap-align: start; box-shadow: 0 8px 22px rgba(0, 0, 0, 0.08);
+  transition: transform 0.3s var(--ease-spring), box-shadow 0.3s, border-color 0.3s; }
+.tja-shots__item img { display: block; height: 100%; width: auto; }
+.tja-shots__item:hover { transform: translateY(-4px); border-color: var(--line-red); box-shadow: 0 16px 34px rgba(0, 0, 0, 0.14); }
+
+/* ---------- Окно просмотра ---------- */
+.tja-lb { position: fixed; inset: 0; z-index: 200; display: grid; place-items: center; padding: 56px 76px 52px; background: rgba(8, 8, 10, 0.92);
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.tja-lb[hidden] { display: none; }
+.tja-lb__img { max-width: min(100%, 900px); max-height: calc(100vh - 108px); max-height: calc(100dvh - 108px); object-fit: contain; border-radius: 14px; box-shadow: 0 30px 70px rgba(0, 0, 0, 0.5); background: #FFFFFF; }
+.tja-lb__close, .tja-lb__nav { position: absolute; width: 50px; height: 50px; border-radius: 50%; border: 0; cursor: pointer;
+  background: rgba(255, 255, 255, 0.12); transition: background-color 0.2s; }
+.tja-lb__close:hover, .tja-lb__nav:hover { background: var(--red); }
+.tja-lb__close { top: 14px; right: 14px;
+  background-image: linear-gradient(45deg, transparent 47%, #FFF 47%, #FFF 53%, transparent 53%), linear-gradient(-45deg, transparent 47%, #FFF 47%, #FFF 53%, transparent 53%);
+  background-size: 20px 20px; background-position: center; background-repeat: no-repeat; background-color: rgba(255, 255, 255, 0.12); }
+.tja-lb__close:hover { background-color: var(--red); }
+.tja-lb__nav { top: 50%; transform: translateY(-50%); }
+.tja-lb__nav::before { content: ""; position: absolute; inset: 0; margin: auto; width: 12px; height: 12px; border: solid #FFFFFF; border-width: 0 3px 3px 0; }
+.tja-lb__nav--prev { left: 14px; } .tja-lb__nav--prev::before { transform: translateX(2px) rotate(135deg); }
+.tja-lb__nav--next { right: 14px; } .tja-lb__nav--next::before { transform: translateX(-2px) rotate(-45deg); }
+.tja-lb__count { position: absolute; bottom: 16px; left: 0; right: 0; text-align: center; color: #EDEDEF; font-size: 0.85rem; font-weight: 700; letter-spacing: 0.1em; }
+html.tja-lb-open, html.tja-lb-open body { overflow: hidden; }
+
+@media (max-width: 1060px) {
+  .tja-akcii__list--n3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 720px) {
+  .tja-akcii__list, .tja-akcii__list--n2, .tja-akcii__list--n3 { grid-template-columns: 1fr; gap: 14px; }
+  .tja-akc { padding: 24px 22px; gap: 10px; border-radius: 22px; }
+  .tja-akc__title { font-size: 1.28rem; }
+  .tja-akc__text { font-size: 0.95rem; }
+  .tja-vrev { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin: 0 -16px 30px; padding: 0 16px 6px; scroll-padding-inline: 16px; }
+  .tja-vrev::-webkit-scrollbar { display: none; }
+  .tja-vrev { align-items: flex-start; justify-content: flex-start; }
+  .tja-vrev__item { flex: 0 0 56%; scroll-snap-align: start; }
+  .tja-vrev__item--wide { flex-basis: 86%; aspect-ratio: 720 / 624; }
+  .tja-vrev__play span { width: 60px; height: 60px; }
+  .tja-shots { margin-bottom: 30px; }
+  .tja-shots__head { margin-bottom: 12px; }
+  .tja-shots__title { font-size: 1.08rem; }
+  .tja-shots__track { margin: 0 -16px; padding: 4px 16px 14px; gap: 10px; scroll-padding-inline: 16px; }
+  .tja-shots__item { height: 300px; }
+  .tja-lb { padding: 64px 10px 56px; }
+  .tja-lb__img { max-height: calc(100vh - 128px); max-height: calc(100dvh - 128px); }
+  .tja-lb__nav { top: auto; bottom: 8px; transform: none; width: 44px; height: 44px; }
+  .tja-lb__nav--prev { left: 18px; } .tja-lb__nav--next { right: 18px; }
+  .tja-lb__count { bottom: 22px; }
+}
+
+.tja-akcii.tja-sec { padding-bottom: 0; }
+
+/* 11.12 вечер — видео и переписка одной лентой, отзывы с сайта выше и с подписью */
+.tja-reviews { margin-bottom: 34px; }
+.tja-reviews__label { position: absolute; left: 120px; top: 24px; font-size: 0.74rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: var(--silver); }
+.tja-shots { margin-bottom: 0; }
+.tja-shots__track { gap: 16px; }
+.tja-shots__item, .tja-shots__vid { height: 420px; }
+.tja-shots__vid { flex: 0 0 auto; aspect-ratio: 9 / 16; scroll-snap-align: start; margin: 0; }
+.tja-shots__vid.tja-vrev__item--wide { aspect-ratio: 720 / 624; }
+.tja-shots__vid .tja-vrev__video { object-fit: cover; }
+@media (max-width: 720px) {
+  .tja-reviews { margin-bottom: 24px; }
+  .tja-reviews__label { left: 74px; top: 22px; font-size: 0.66rem; }
+  .tja-shots__item, .tja-shots__vid { height: 340px; }
+  .tja-shots__vid { flex: 0 0 auto; flex-basis: auto; }
+}

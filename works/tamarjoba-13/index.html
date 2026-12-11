@@ -24,7 +24,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Neucha&family=Noto+Serif+Georgian:wght@600;700&family=Open+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261130i">
+  <link rel="stylesheet" href="styles.css?v=20261211c">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -174,6 +174,15 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
             <dd>готовим к экзаменам на гражданство Грузии</dd>
           </div>
         </dl>
+      </div>
+    </section>
+
+    <section class="tja-sec tja-sec--gray tja-akcii" id="akcii" aria-label="Акции и события" hidden>
+      <div class="tja-wrap">
+        <div class="tja-sec__head">
+          <h2 class="tja-h2">Акции и события</h2>
+        </div>
+        <div class="tja-akcii__list" id="tja-akcii-list"></div>
       </div>
     </section>
 
@@ -331,12 +340,12 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
         <ol class="tja-team-list tja-lent__track tja-rv" data-lent-track>
           <li class="tja-team-item tja-spot" data-open-teacher="1">
-            <img class="tja-team-item__img" src="img/prepod-1.jpg" width="360" height="360" loading="lazy" decoding="async" alt="Преподаватель Виктория">
+            <img class="tja-team-item__img" src="img/prepod-1.jpg?v=2" width="360" height="360" loading="lazy" decoding="async" alt="Преподаватель Виктория">
             <div class="tja-team-item__info"><strong class="tja-team-item__name">Виктория</strong><span class="tja-team-item__role">Любит читать, живёт в солнечной Грузии</span></div>
             <button type="button" class="tja-team-item__open" aria-label="Открыть карточку: Виктория">+</button>
           </li>
           <li class="tja-team-item tja-spot" data-open-teacher="2">
-            <img class="tja-team-item__img" src="img/prepod-2.jpg" width="360" height="360" loading="lazy" decoding="async" alt="Преподаватель Нана Оболадзе">
+            <img class="tja-team-item__img" src="img/prepod-2.jpg?v=2" width="360" height="360" loading="lazy" decoding="async" alt="Преподаватель Нана Оболадзе">
             <div class="tja-team-item__info"><strong class="tja-team-item__name">Нана Оболадзе</strong><span class="tja-team-item__role">Учит с терпением и любовью к творчеству</span></div>
             <button type="button" class="tja-team-item__open" aria-label="Открыть карточку: Нана Оболадзе">+</button>
           </li>
@@ -356,17 +365,17 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
             <button type="button" class="tja-team-item__open" aria-label="Открыть карточку: Джейн Хабази">+</button>
           </li>
           <li class="tja-team-item tja-spot" data-open-teacher="6">
-            <img class="tja-team-item__img" src="img/prepod-6.jpg" width="360" height="360" loading="lazy" decoding="async" alt="Преподаватель Майя Горгошидзе">
+            <img class="tja-team-item__img" src="img/prepod-6.jpg?v=2" width="360" height="360" loading="lazy" decoding="async" alt="Преподаватель Майя Горгошидзе">
             <div class="tja-team-item__info"><strong class="tja-team-item__name">Майя Горгошидзе</strong><span class="tja-team-item__role">Комфортная обстановка и разные стратегии</span></div>
             <button type="button" class="tja-team-item__open" aria-label="Открыть карточку: Майя Горгошидзе">+</button>
           </li>
           <li class="tja-team-item tja-spot" data-open-teacher="7">
-            <img class="tja-team-item__img" src="img/prepod-7.jpg" width="360" height="360" loading="lazy" decoding="async" alt="Преподаватель Инга">
+            <img class="tja-team-item__img" src="img/prepod-7.jpg?v=2" width="360" height="360" loading="lazy" decoding="async" alt="Преподаватель Инга">
             <div class="tja-team-item__info"><strong class="tja-team-item__name">Инга</strong><span class="tja-team-item__role">Видит чудо в каждом дне</span></div>
             <button type="button" class="tja-team-item__open" aria-label="Открыть карточку: Инга">+</button>
           </li>
           <li class="tja-team-item tja-spot" data-open-teacher="8">
-            <img class="tja-team-item__img" src="img/prepod-8.jpg" width="360" height="360" loading="lazy" decoding="async" alt="Преподаватель Нино">
+            <img class="tja-team-item__img" src="img/prepod-8.jpg?v=2" width="360" height="360" loading="lazy" decoding="async" alt="Преподаватель Нино">
             <div class="tja-team-item__info"><strong class="tja-team-item__name">Нино</strong><span class="tja-team-item__role">На уроках много говорим по-грузински</span></div>
             <button type="button" class="tja-team-item__open" aria-label="Открыть карточку: Нино">+</button>
           </li>
@@ -435,17 +444,68 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     </section>
 
     <section class="tja-sec tja-sec--white" id="reviews">
-      <div class="tja-wrap">
+      <div class="tja-wrap" data-lent-root>
         <div class="tja-sec__head">
           <h2 class="tja-h2">Отзывы учеников</h2>
+          <div class="tja-lent__nav" aria-label="Листать отзывы">
+            <button type="button" class="tja-lent__btn" data-lent="prev" aria-label="Назад">←</button>
+            <button type="button" class="tja-lent__btn" data-lent="next" aria-label="Дальше">→</button>
+          </div>
         </div>
         <div class="tja-reviews tja-rv" id="tja-reviews-box" aria-live="polite">
           <span class="tja-reviews__mark" aria-hidden="true">&ldquo;</span>
+          <span class="tja-reviews__label">Отзывы с сайта школы</span>
           <div class="tja-reviews__stage" id="tja-rev-stage"></div>
           <div class="tja-reviews__count" id="tja-rev-count" aria-hidden="true"></div>
         </div>
+        <div class="tja-shots">
+          <div class="tja-shots__track tja-rv" id="tja-shots" data-lent-track>
+            <figure class="tja-shots__vid tja-vrev__item">
+              <video class="tja-vrev__video" src="video/otzyv-1.mp4" poster="video/otzyv-1.jpg" preload="none" playsinline controlslist="nodownload"></video>
+              <button class="tja-vrev__play" type="button" aria-label="Смотреть видеоотзыв 1"><span aria-hidden="true"></span></button>
+            </figure>
+            <figure class="tja-shots__vid tja-vrev__item">
+              <video class="tja-vrev__video" src="video/otzyv-2.mp4" poster="video/otzyv-2.jpg" preload="none" playsinline controlslist="nodownload"></video>
+              <button class="tja-vrev__play" type="button" aria-label="Смотреть видеоотзыв 2"><span aria-hidden="true"></span></button>
+            </figure>
+            <figure class="tja-shots__vid tja-vrev__item tja-vrev__item--wide">
+              <video class="tja-vrev__video" src="video/otzyv-3.mp4" poster="video/otzyv-3.jpg" preload="none" playsinline controlslist="nodownload"></video>
+              <button class="tja-vrev__play" type="button" aria-label="Смотреть видеоотзыв 3"><span aria-hidden="true"></span></button>
+            </figure>
+            <button class="tja-shots__item" type="button" data-i="0" aria-label="Открыть отзыв 1"><img src="img/otzyvy/o01-m.jpg" alt="Отзыв ученика из переписки" loading="lazy" decoding="async"></button>
+            <button class="tja-shots__item" type="button" data-i="1" aria-label="Открыть отзыв 2"><img src="img/otzyvy/o02-m.jpg" alt="Отзыв ученика из переписки" loading="lazy" decoding="async"></button>
+            <button class="tja-shots__item" type="button" data-i="2" aria-label="Открыть отзыв 3"><img src="img/otzyvy/o03-m.jpg" alt="Отзыв ученика из переписки" loading="lazy" decoding="async"></button>
+            <button class="tja-shots__item" type="button" data-i="3" aria-label="Открыть отзыв 4"><img src="img/otzyvy/o04-m.jpg" alt="Отзыв ученика из переписки" loading="lazy" decoding="async"></button>
+            <button class="tja-shots__item" type="button" data-i="4" aria-label="Открыть отзыв 5"><img src="img/otzyvy/o05-m.jpg" alt="Отзыв ученика из переписки" loading="lazy" decoding="async"></button>
+            <button class="tja-shots__item" type="button" data-i="5" aria-label="Открыть отзыв 6"><img src="img/otzyvy/o06-m.jpg" alt="Отзыв ученика из переписки" loading="lazy" decoding="async"></button>
+            <button class="tja-shots__item" type="button" data-i="6" aria-label="Открыть отзыв 7"><img src="img/otzyvy/o07-m.jpg" alt="Отзыв ученика из переписки" loading="lazy" decoding="async"></button>
+            <button class="tja-shots__item" type="button" data-i="7" aria-label="Открыть отзыв 8"><img src="img/otzyvy/o08-m.jpg" alt="Отзыв ученика из переписки" loading="lazy" decoding="async"></button>
+            <button class="tja-shots__item" type="button" data-i="8" aria-label="Открыть отзыв 9"><img src="img/otzyvy/o09-m.jpg" alt="Отзыв ученика из переписки" loading="lazy" decoding="async"></button>
+            <button class="tja-shots__item" type="button" data-i="9" aria-label="Открыть отзыв 10"><img src="img/otzyvy/o10-m.jpg" alt="Отзыв ученика из переписки" loading="lazy" decoding="async"></button>
+            <button class="tja-shots__item" type="button" data-i="10" aria-label="Открыть отзыв 11"><img src="img/otzyvy/o11-m.jpg" alt="Отзыв ученика из переписки" loading="lazy" decoding="async"></button>
+            <button class="tja-shots__item" type="button" data-i="11" aria-label="Открыть отзыв 12"><img src="img/otzyvy/o12-m.jpg" alt="Отзыв ученика из переписки" loading="lazy" decoding="async"></button>
+            <button class="tja-shots__item" type="button" data-i="12" aria-label="Открыть отзыв 13"><img src="img/otzyvy/o13-m.jpg" alt="Отзыв ученика из переписки" loading="lazy" decoding="async"></button>
+            <button class="tja-shots__item" type="button" data-i="13" aria-label="Открыть отзыв 14"><img src="img/otzyvy/o14-m.jpg" alt="Отзыв ученика из переписки" loading="lazy" decoding="async"></button>
+            <button class="tja-shots__item" type="button" data-i="14" aria-label="Открыть отзыв 15"><img src="img/otzyvy/o15-m.jpg" alt="Отзыв ученика из переписки" loading="lazy" decoding="async"></button>
+            <button class="tja-shots__item" type="button" data-i="15" aria-label="Открыть отзыв 16"><img src="img/otzyvy/o16-m.jpg" alt="Отзыв ученика из переписки" loading="lazy" decoding="async"></button>
+            <button class="tja-shots__item" type="button" data-i="16" aria-label="Открыть отзыв 17"><img src="img/otzyvy/o17-m.jpg" alt="Отзыв ученика из переписки" loading="lazy" decoding="async"></button>
+            <button class="tja-shots__item" type="button" data-i="17" aria-label="Открыть отзыв 18"><img src="img/otzyvy/o18-m.jpg" alt="Отзыв ученика из переписки" loading="lazy" decoding="async"></button>
+            <button class="tja-shots__item" type="button" data-i="18" aria-label="Открыть отзыв 19"><img src="img/otzyvy/o19-m.jpg" alt="Отзыв ученика из переписки" loading="lazy" decoding="async"></button>
+            <button class="tja-shots__item" type="button" data-i="19" aria-label="Открыть отзыв 20"><img src="img/otzyvy/o20-m.jpg" alt="Отзыв ученика из переписки" loading="lazy" decoding="async"></button>
+            <button class="tja-shots__item" type="button" data-i="20" aria-label="Открыть отзыв 21"><img src="img/otzyvy/o21-m.jpg" alt="Отзыв ученика из переписки" loading="lazy" decoding="async"></button>
+            <button class="tja-shots__item" type="button" data-i="21" aria-label="Открыть отзыв 22"><img src="img/otzyvy/o22-m.jpg" alt="Отзыв ученика из переписки" loading="lazy" decoding="async"></button>
+          </div>
+        </div>
       </div>
     </section>
+
+    <div class="tja-lb" id="tja-lb" role="dialog" aria-modal="true" aria-label="Отзыв ученика" hidden>
+      <button class="tja-lb__close" type="button" aria-label="Закрыть"></button>
+      <button class="tja-lb__nav tja-lb__nav--prev" type="button" aria-label="Предыдущий отзыв"></button>
+      <img class="tja-lb__img" id="tja-lb-img" alt="Отзыв ученика из переписки">
+      <button class="tja-lb__nav tja-lb__nav--next" type="button" aria-label="Следующий отзыв"></button>
+      <div class="tja-lb__count" id="tja-lb-count"></div>
+    </div>
 
     <section class="tja-sec tja-sec--gray" id="blog">
       <div class="tja-wrap">
@@ -611,7 +671,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       </div>
       <p class="tja-drawer__lead" id="tja-drawer-lead"></p>
       <div class="tja-drawer__about" id="tja-drawer-about" hidden>
-        <img class="tja-drawer__photo" id="tja-drawer-photo" src="img/prepod-1.jpg" width="360" height="360" decoding="async" alt="">
+        <img class="tja-drawer__photo" id="tja-drawer-photo" src="img/prepod-1.jpg?v=2" width="360" height="360" decoding="async" alt="">
         <div class="tja-drawer__text" id="tja-drawer-text"></div>
       </div>
       <div class="tja-drawer__tiers" id="tja-drawer-tiers"></div>
@@ -945,7 +1005,8 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
   <script src="promo.js?v=20261130i" defer></script>
   <script src="test-data.js?v=20261130i" defer></script>
-  <script src="script.js?v=20261130i" defer></script>
+  <script src="akcii.js?v=20261211c" defer></script>
+  <script src="script.js?v=20261211c" defer></script>
 <a class="osb-bot" href="https://t.me/opensites_io?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A1%D0%BC%D0%BE%D1%82%D1%80%D1%8E%20%D0%BF%D1%80%D0%B8%D0%BC%D0%B5%D1%80%20%D1%81%D0%B0%D0%B9%D1%82%D0%B0%20%D0%B4%D0%BB%D1%8F%20%C2%ABTamarjoba%C2%BB%20%E2%80%94%20%D1%85%D0%BE%D1%87%D1%83%20%D1%82%D0%B0%D0%BA%D0%BE%D0%B9" target="_blank" rel="noopener"><span class="osb-in"><span>Сделано в <span class="osb-mark"><span class="osb-dot"></span>open-sites.io</span></span><span class="osb-cta">Написать нам →</span></span></a>
 <script src="https://crm.3.78.134.4.sslip.io/e.js" defer></script>
 </body>

@@ -156,21 +156,21 @@
   var helloBtn = document.getElementById('tja-hello-btn');
   var helloTr = document.getElementById('tja-hello-tr');
   var greetings = [
-    { geo: 'გამარჯობა', tr: 'Гамарджоба · Здравствуйте!', freq: 523.25, audio: 'audio/gamarjoba.mp3' },
-    { geo: 'როგორ ხარ?', tr: 'Рогор хар · Как дела?', freq: 587.33, audio: 'audio/rogor-khar.mp3' },
-    { geo: 'მადლობა', tr: 'Мадлоба · Спасибо!', freq: 659.25, audio: 'audio/madloba.mp3' },
-    { geo: 'საქართველო', tr: 'Сакартвело · Грузия!', freq: 698.46, audio: 'audio/sakartvelo.mp3' },
+    { geo: 'გამარჯობა', tr: 'Гамарджоба · Здравствуйте!', freq: 523.25, audio: 'audio/gamarjoba.mp3?v=tamara1' },
+    { geo: 'როგორ ხარ?', tr: 'Рогор хар · Как дела?', freq: 587.33, audio: 'audio/rogor-khar.mp3?v=tamara1' },
+    { geo: 'მადლობა', tr: 'Мадлоба · Спасибо!', freq: 659.25, audio: 'audio/madloba.mp3?v=tamara1' },
+    { geo: 'საქართველო', tr: 'Сакартвело · Грузия!', freq: 698.46, audio: 'audio/sakartvelo.mp3?v=tamara1' },
     /* 30.11: ещё 10 самых частых слов (слово Романа) */
-    { geo: 'კი', tr: 'Ки · Да', freq: 523.25, audio: 'audio/ki.mp3' },
-    { geo: 'არა', tr: 'Ара · Нет', freq: 587.33, audio: 'audio/ara.mp3' },
-    { geo: 'გთხოვთ', tr: 'Гтховт · Пожалуйста', freq: 659.25, audio: 'audio/gtkhovt.mp3' },
-    { geo: 'არაფრის', tr: 'Арафрис · Не за что', freq: 698.46, audio: 'audio/arafris.mp3' },
-    { geo: 'ბოდიში', tr: 'Бодиши · Извините', freq: 523.25, audio: 'audio/bodishi.mp3' },
-    { geo: 'კარგად', tr: 'Каргад · Хорошо', freq: 587.33, audio: 'audio/kargad.mp3' },
-    { geo: 'რა ღირს?', tr: 'Ра гирс · Сколько стоит?', freq: 659.25, audio: 'audio/ra-ghirs.mp3' },
-    { geo: 'მიყვარხარ', tr: 'Миквархар · Люблю тебя', freq: 698.46, audio: 'audio/miqvarkhar.mp3' },
-    { geo: 'გაუმარჯოს!', tr: 'Гаумарджос · Будем здоровы!', freq: 523.25, audio: 'audio/gaumarjos.mp3' },
-    { geo: 'ნახვამდის', tr: 'Нахвамдис · До свидания!', freq: 587.33, audio: 'audio/nakhvamdis.mp3' }
+    { geo: 'კი', tr: 'Ки · Да', freq: 523.25, audio: 'audio/ki.mp3?v=tamara1' },
+    { geo: 'არა', tr: 'Ара · Нет', freq: 587.33, audio: 'audio/ara.mp3?v=tamara1' },
+    { geo: 'გთხოვთ', tr: 'Гтховт · Пожалуйста', freq: 659.25, audio: 'audio/gtkhovt.mp3?v=tamara1' },
+    { geo: 'არაფრის', tr: 'Арафрис · Не за что', freq: 698.46, audio: 'audio/arafris.mp3?v=tamara1' },
+    { geo: 'ბოდიში', tr: 'Бодиши · Извините', freq: 523.25, audio: 'audio/bodishi.mp3?v=tamara1' },
+    { geo: 'კარგად', tr: 'Каргад · Хорошо', freq: 587.33, audio: 'audio/kargad.mp3?v=tamara1' },
+    { geo: 'რა ღირს?', tr: 'Ра гирс · Сколько стоит?', freq: 659.25, audio: 'audio/ra-ghirs.mp3?v=tamara1' },
+    { geo: 'მიყვარხარ', tr: 'Миквархар · Люблю тебя', freq: 698.46, audio: 'audio/miqvarkhar.mp3?v=tamara1' },
+    { geo: 'გაუმარჯოს!', tr: 'Гаумарджос · Будем здоровы!', freq: 523.25, audio: 'audio/gaumarjos.mp3?v=tamara1' },
+    { geo: 'ნახვამდის', tr: 'Нахвамдис · До свидания!', freq: 587.33, audio: 'audio/nakhvamdis.mp3?v=tamara1' }
   ];
   // озвучка — временный голос Microsoft (ka-GE-EkaNeural, 04.11); потом заменить записью голоса Тамары с теми же именами файлов
   var greetIdx = 0, greetHeard = false, greetSound = null;
@@ -200,7 +200,7 @@
       badge: 'ПРЕПОДАВАТЕЛЬ TAMARJOBA',
       title: 'Виктория',
       lead: '«За любые наши труды нас ждёт хорошее вознаграждение».',
-      photo: 'img/prepod-1.jpg',
+      photo: 'img/prepod-1.jpg?v=2',
       about: [
         'Люблю читать и развиваться, обожаю солнце и поэтому живу в солнечной Грузии.',
         'Я всегда в поиске нового, но в то же время предпочитаю старые устои.',
@@ -214,7 +214,7 @@
       badge: 'ПРЕПОДАВАТЕЛЬ TAMARJOBA',
       title: 'Нана Оболадзе',
       lead: '«Учитель может сделать только одно — указать дорогу».',
-      photo: 'img/prepod-2.jpg',
+      photo: 'img/prepod-2.jpg?v=2',
       about: [
         'Люблю общаться с интересными людьми, рисовать и вообще заниматься творчеством. Стараюсь идти по жизни так, будто впереди всегда есть чему научиться.',
         'Если запастись терпением и проявить старание, то семена знания непременно дадут добрые всходы: «Учения корень горек, но плод сладок» (Леонардо да Винчи).'
@@ -267,7 +267,7 @@
       badge: 'ПРЕПОДАВАТЕЛЬ TAMARJOBA',
       title: 'Майя Горгошидзе',
       lead: '«Улыбчивость, оптимизм и энтузиазм — мои помощники на каждом занятии».',
-      photo: 'img/prepod-6.jpg',
+      photo: 'img/prepod-6.jpg?v=2',
       about: [
         'Я грузинка со славянскими корнями. Люблю помогать ученикам в получении знаний, придавать больше уверенности в себе.',
         'На занятии создаю эмоционально комфортную обстановку, проявляю уважение к индивидуальности ученика и использую разные стратегии обучения.'
@@ -280,7 +280,7 @@
       badge: 'ПРЕПОДАВАТЕЛЬ TAMARJOBA',
       title: 'Инга',
       lead: '«Вы можете жить так, будто всё в этом мире является чудом».',
-      photo: 'img/prepod-7.jpg',
+      photo: 'img/prepod-7.jpg?v=2',
       about: [
         'Есть два способа жить: вы можете жить так, как будто чудес не бывает, и вы можете жить так, как будто всё в этом мире является чудом.'
       ],
@@ -292,7 +292,7 @@
       badge: 'ПРЕПОДАВАТЕЛЬ TAMARJOBA',
       title: 'Нино',
       lead: '«Давайте говорить на грузинском вместе!»',
-      photo: 'img/prepod-8.jpg',
+      photo: 'img/prepod-8.jpg?v=2',
       about: [
         'Я люблю общаться и знакомиться с новыми людьми, ценю доброжелательность и искренность в общении и дружбе.',
         'На моих уроках комфортно и очень интересно! Мы много говорим на грузинском с учениками — это самый важный и кратчайший путь к владению языком.'
@@ -552,8 +552,7 @@
   }
 
   /* --------------------------------------------------------------------------
-     4. ОТЗЫВЫ: ТРИ НАСТОЯЩИХ С САЙТА ШКОЛЫ (Светлана, Алёна, София) И ТРИ ПРИМЕРА ПО СЛОВУ РОМАНА 04.11
-        («только для примера клиента») — ДО ПЕРЕДАЧИ ШКОЛЕ ЗАМЕНИТЬ НАСТОЯЩИМИ
+     4. ОТЗЫВЫ: видеоотзывы и снимки переписки от школы (11.12), три текстовых — с сайта школы
      -------------------------------------------------------------------------- */
   var REVIEWS = [
     {
@@ -567,18 +566,6 @@
     {
       author: 'София',
       text: '«Занимаюсь ночами — по-другому не выходит. Уроки такие интересные, что жду возможности присесть за урок, как отдыха за сериалом».'
-    },
-    { // пример
-      author: 'Ирина',
-      text: '«Переехали в Батуми, и через полгода я спокойно говорю с соседями и на рынке. Алфавит перестал пугать уже на втором уроке».'
-    },
-    { // пример
-      author: 'Дмитрий',
-      text: '«Готовился к экзамену на гражданство: тесты с переводами и тренажёр сняли весь страх. Сдал с первого раза, спасибо школе!»'
-    },
-    { // пример
-      author: 'Ольга',
-      text: '«Занимаемся с дочкой по детскому пособию. Ей нравятся прописи и аудио, а я учу буквы вместе с ней».'
     }
   ];
 
@@ -620,6 +607,97 @@
     revBox.addEventListener('pointerleave', function () { revHover = false; });
     if ('IntersectionObserver' in window) new IntersectionObserver(function (en) { revVisible = en[0].isIntersecting; }, { threshold: 0.2 }).observe(revBox);
   }
+
+
+  /* видеоотзывы: играет только один, кнопка «смотреть» прячется во время показа */
+  var vItems = document.querySelectorAll('.tja-vrev__item');
+  var vVideos = [];
+  for (var vi = 0; vi < vItems.length; vi++) {
+    (function (item) {
+      var v = item.querySelector('video'), b = item.querySelector('.tja-vrev__play');
+      if (!v) return;
+      vVideos.push(v);
+      if (b) b.addEventListener('click', function () { v.controls = true; v.play(); });
+      v.addEventListener('play', function () {
+        item.classList.add('is-playing');
+        for (var k = 0; k < vVideos.length; k++) if (vVideos[k] !== v) vVideos[k].pause();
+      });
+      v.addEventListener('pause', function () { item.classList.remove('is-playing'); });
+      v.addEventListener('ended', function () { item.classList.remove('is-playing'); });
+    })(vItems[vi]);
+  }
+
+  /* отзывы-картинки: окно просмотра со стрелками, свайпом и клавишами */
+  var shotBtns = document.querySelectorAll('button.tja-shots__item');
+  var lb = document.getElementById('tja-lb'), lbImg = document.getElementById('tja-lb-img'), lbCount = document.getElementById('tja-lb-count');
+  var lbIdx = 0, lbLastFocus = null;
+  function lbShow(i) {
+    lbIdx = (i + shotBtns.length) % shotBtns.length;
+    var src = shotBtns[lbIdx].querySelector('img').getAttribute('src').replace('-m.jpg', '.jpg');
+    lbImg.src = src;
+    if (lbCount) lbCount.textContent = (lbIdx + 1) + ' / ' + shotBtns.length;
+  }
+  function lbOpen(i) {
+    if (!lb) return;
+    lbLastFocus = document.activeElement;
+    lbShow(i);
+    lb.hidden = false;
+    document.documentElement.classList.add('tja-lb-open');
+    lb.querySelector('.tja-lb__close').focus();
+  }
+  function lbClose() {
+    if (!lb || lb.hidden) return;
+    lb.hidden = true;
+    document.documentElement.classList.remove('tja-lb-open');
+    if (lbLastFocus) lbLastFocus.focus();
+  }
+  if (lb && shotBtns.length) {
+    for (var sb = 0; sb < shotBtns.length; sb++) {
+      (function (i) { shotBtns[i].addEventListener('click', function () { lbOpen(i); }); })(sb);
+    }
+    lb.querySelector('.tja-lb__close').addEventListener('click', lbClose);
+    lb.querySelector('.tja-lb__nav--prev').addEventListener('click', function () { lbShow(lbIdx - 1); });
+    lb.querySelector('.tja-lb__nav--next').addEventListener('click', function () { lbShow(lbIdx + 1); });
+    lb.addEventListener('click', function (e) { if (e.target === lb) lbClose(); });
+    document.addEventListener('keydown', function (e) {
+      if (lb.hidden) return;
+      if (e.key === 'Escape') lbClose();
+      else if (e.key === 'ArrowLeft') lbShow(lbIdx - 1);
+      else if (e.key === 'ArrowRight') lbShow(lbIdx + 1);
+    });
+    var lbX = null;
+    lb.addEventListener('touchstart', function (e) { lbX = e.touches[0].clientX; }, { passive: true });
+    lb.addEventListener('touchend', function (e) {
+      if (lbX === null) return;
+      var dx = e.changedTouches[0].clientX - lbX; lbX = null;
+      if (Math.abs(dx) > 50) lbShow(lbIdx + (dx < 0 ? 1 : -1));
+    }, { passive: true });
+  }
+
+  /* акции и события: данные — в akcii.js, блок виден только если включён и есть карточки */
+  (function () {
+    var cfg = window.TJA_AKCII, sec = document.getElementById('akcii'), list = document.getElementById('tja-akcii-list');
+    if (!cfg || !sec || !list || !cfg.pokazyvat) return;
+    var today = new Date(); today.setHours(0, 0, 0, 0);
+    var shown = 0;
+    (cfg.spisok || []).forEach(function (a) {
+      if (a.do) { var end = new Date(a.do + 'T23:59:59'); if (!isNaN(end) && end < today) return; }
+      var card = el('article', 'tja-akc');
+      if (a.metka) card.appendChild(el('span', 'tja-akc__tag', a.metka));
+      card.appendChild(el('h3', 'tja-akc__title', a.zagolovok || ''));
+      if (a.tekst) card.appendChild(el('p', 'tja-akc__text', a.tekst));
+      if (a.knopka && a.ssylka) {
+        var btn = el('a', 'tja-akc__btn', a.knopka);
+        btn.href = a.ssylka;
+        if (/^https?:/.test(a.ssylka)) { btn.target = '_blank'; btn.rel = 'noopener'; }
+        btn.appendChild(el('span', 'tja-akc__arrow', '→'));
+        card.appendChild(btn);
+      }
+      list.appendChild(card);
+      shown++;
+    });
+    if (shown) { sec.hidden = false; list.classList.add('tja-akcii__list--n' + Math.min(shown, 3)); }
+  })();
 
   /* --------------------------------------------------------------------------
      5. ФОРМА ЗАПИСИ (активация по чекбоксу, подтверждение на месте)
@@ -793,7 +871,7 @@
   /* 30.11: телефон — ленты «Форматы», «О школе», «Статьи» сами медленно едут вбок (туда и обратно);
      палец останавливает ход, через 3,5 с покоя лента едет дальше. Работает только пока лента на экране. */
   if (!reducedMotion && 'IntersectionObserver' in window) {
-    var autoTracks = document.querySelectorAll('.tja-formats, #about [data-lent-track], .tja-blog');
+    var autoTracks = document.querySelectorAll('.tja-formats, #about [data-lent-track], .tja-blog, #tja-shots');
     for (var at = 0; at < autoTracks.length; at++) {
       (function (track) {
         var SPEED = 24; /* пикселей в секунду */
@@ -805,7 +883,7 @@
         }
         function frame(t) {
           raf = 0;
-          if (!visible || held || document.hidden || !phoneMq.matches || max() < 8) { stop(); return; }
+          if (!visible || held || document.hidden || !phoneMq.matches || max() < 8 || track.querySelector('.is-playing')) { stop(); return; }
           var dt = Math.min(64, t - (last || t)); last = t;
           pos += dir * SPEED * dt / 1000;
           if (pos >= max()) { pos = max(); dir = -1; }
@@ -822,6 +900,7 @@
         function hold() { held = true; clearTimeout(resumeT); stop(); }
         function release() { clearTimeout(resumeT); resumeT = setTimeout(function () { held = false; start(); }, 3500); }
         track.addEventListener('touchstart', hold, { passive: true });
+        track.addEventListener('ended', function () { start(); }, true); /* видеоотзыв досмотрен — лента снова едет */
         track.addEventListener('touchend', release, { passive: true });
         track.addEventListener('touchcancel', release, { passive: true });
         track.addEventListener('wheel', function () { hold(); release(); }, { passive: true });
