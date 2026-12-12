@@ -24,7 +24,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Neucha&family=Noto+Serif+Georgian:wght@600;700&family=Open+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261211c">
+  <link rel="stylesheet" href="styles.css?v=20261212a">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -294,20 +294,27 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
           <div class="tja-sec__head">
             <h2 class="tja-h2">Детский грузинский</h2>
           </div>
-          <p class="tja-kids__lead">Новая программа от школы Tamarjoba для детей от 3 лет</p>
-          <ul class="tja-kids__list">
-            <li>20 уроков с русской транскрипцией</li>
-            <li>Знать язык родителю не нужно</li>
-            <li>Мультфильмы с теми же героями: 2 в подарок, потом 2 новых каждый месяц по подписке</li>
-          </ul>
+          <p class="tja-kids__lead">Две программы школы Tamarjoba для детей</p>
           <ul class="tja-kids__pos">
             <li class="tja-kids__p">
-              <strong>Прописи и чтение для детей</strong>
+              <span class="tja-kids__tag">Буквы и чтение</span>
+              <strong>Чтение и прописи для детей</strong>
+              <ul class="tja-kids__list">
+                <li>16 уроков, все 33 буквы</li>
+                <li>Аудио к каждой букве: как читать и произносить</li>
+                <li>PDF для печати, в Грузии — готовое пособие</li>
+              </ul>
               <button type="button" class="tja-fmt__go" data-open-modal="kids-prop"><span>Подробнее</span><span aria-hidden="true">+</span></button>
             </li>
             <li class="tja-kids__p">
-              <strong>Алфавит с аудио</strong>
-              <button type="button" class="tja-fmt__go" data-open-modal="kids-alpha"><span>Подробнее</span><span aria-hidden="true">+</span></button>
+              <span class="tja-kids__tag">От 3 лет</span>
+              <strong>Приключение Нинико в Тамарджобии</strong>
+              <ul class="tja-kids__list">
+                <li>Книга на 20 уроков с русской транскрипцией</li>
+                <li>Мультфильмы с теми же героями: 2 в подарок, потом 2 новых в месяц по подписке</li>
+                <li>Знать грузинский родителю не нужно</li>
+              </ul>
+              <button type="button" class="tja-fmt__go" data-open-modal="kids-nino"><span>Подробнее</span><span aria-hidden="true">+</span></button>
             </li>
           </ul>
         </div>
@@ -933,18 +940,28 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     </div>
   </div>
 
-  <div class="tja-mb" id="tja-m-kids-alpha" hidden role="dialog" aria-modal="true" aria-labelledby="tja-m-kids-alpha-t">
+  <div class="tja-mb" id="tja-m-kids-nino" hidden role="dialog" aria-modal="true" aria-labelledby="tja-m-kids-nino-t">
     <div class="tja-modal">
       <div class="tja-modal__top">
         <div>
-          <span class="tja-badge tja-badge--red">Детский грузинский</span>
-          <h3 class="tja-modal__title" id="tja-m-kids-alpha-t">Алфавит с аудио</h3>
+          <span class="tja-badge tja-badge--red">Детский грузинский · от 3 лет</span>
+          <h3 class="tja-modal__title" id="tja-m-kids-nino-t">Приключение Нинико в Тамарджобии</h3>
         </div>
         <button type="button" class="tja-modal__x" data-close aria-label="Закрыть окно">✕</button>
       </div>
-      <p class="tja-drawer__lead">Подробности расскажет менеджер школы</p>
+      <ul class="tja-chips">
+        <li><strong>20</strong> уроков</li>
+        <li>транскрипция на <strong>русском</strong></li>
+        <li><strong>2</strong> мультфильма в подарок</li>
+      </ul>
+      <ul class="tja-rowlist">
+        <li><b>1</b><div><strong>Читаете вслух по транскрипции и повторяете за Нинико</strong></div></li>
+        <li><b>2</b><div><strong>От первых слов к простым фразам и диалогам</strong></div></li>
+        <li><b>3</b><div><strong>Мультфильмы с героями книги, озвучили носители языка</strong></div></li>
+        <li><b>4</b><div><strong>Каждый месяц 2 новых мультфильма в закрытом канале по подписке</strong></div></li>
+      </ul>
       <div class="tja-modal__cta">
-        <a class="tja-cta tja-cta--red" data-wa="Здравствуйте! Хочу узнать про «Алфавит с аудио» для детей" href="https://wa.me/995551160580" target="_blank" rel="noopener">Написать в WhatsApp <span aria-hidden="true">↗</span></a>
+        <a class="tja-cta tja-cta--red" href="https://tamarjoba.com/p/geokids/" target="_blank" rel="noopener">Страница программы <span aria-hidden="true">↗</span></a>
       </div>
     </div>
   </div>
@@ -1005,8 +1022,8 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
   <script src="promo.js?v=20261130i" defer></script>
   <script src="test-data.js?v=20261130i" defer></script>
-  <script src="akcii.js?v=20261211c" defer></script>
-  <script src="script.js?v=20261211c" defer></script>
+  <script src="akcii.js?v=20261212a" defer></script>
+  <script src="script.js?v=20261212a" defer></script>
 <a class="osb-bot" href="https://t.me/opensites_io?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A1%D0%BC%D0%BE%D1%82%D1%80%D1%8E%20%D0%BF%D1%80%D0%B8%D0%BC%D0%B5%D1%80%20%D1%81%D0%B0%D0%B9%D1%82%D0%B0%20%D0%B4%D0%BB%D1%8F%20%C2%ABTamarjoba%C2%BB%20%E2%80%94%20%D1%85%D0%BE%D1%87%D1%83%20%D1%82%D0%B0%D0%BA%D0%BE%D0%B9" target="_blank" rel="noopener"><span class="osb-in"><span>Сделано в <span class="osb-mark"><span class="osb-dot"></span>open-sites.io</span></span><span class="osb-cta">Написать нам →</span></span></a>
 <script src="https://crm.3.78.134.4.sslip.io/e.js" defer></script>
 </body>

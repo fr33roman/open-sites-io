@@ -311,7 +311,7 @@
     test: 'tja-m-test', shop: 'tja-m-shop',
     'fmt-live': 'tja-m-fmt-live', 'fmt-online': 'tja-m-fmt-online', 'fmt-indiv': 'tja-m-fmt-indiv', 'fmt-video': 'tja-m-fmt-video',
     'cit-print': 'tja-m-cit-print', 'cit-trainer': 'tja-m-cit-trainer', 'cit-pack': 'tja-m-cit-pack',
-    'kids-prop': 'tja-m-kids-prop', 'kids-alpha': 'tja-m-kids-alpha'
+    'kids-prop': 'tja-m-kids-prop', 'kids-nino': 'tja-m-kids-nino'
   };
   var testStart = null, testStop = null; // подключает блок теста ниже
   var openStack = [];
@@ -539,7 +539,7 @@
     })(lentRoots[lr]);
   }
 
-  /* кнопки WhatsApp с готовым текстом: «Узнать о пакете», «Алфавит с аудио» */
+  /* кнопки WhatsApp с готовым текстом: «Узнать о пакете» */
   var waLinks = document.querySelectorAll('[data-wa]');
   for (var wl = 0; wl < waLinks.length; wl++) {
     waLinks[wl].href = 'https://wa.me/995551160580?text=' + encodeURIComponent(waLinks[wl].getAttribute('data-wa'));
