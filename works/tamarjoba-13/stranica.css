@@ -1,0 +1,225 @@
+/* ==========================================================================
+   TAMARJOBA 13 — подстраницы (программы, форматы, гражданство, магазин…), 13.12.2026
+   Подключается после styles.css. Детали — только классы .tja-; цвета и шрифты — переменные styles.css.
+   Блоки: .tja-kroshki, .tja-ph (первый экран страницы), .tja-hub (карточки-переходы), .tja-tarify (тарифы),
+          .tja-prog (раскрывающиеся программы), .tja-tekst (абзацы), .tja-band (тёмная полоса с кнопками),
+          .tja-spisok (пункты с ромбиком), .tja-tovary (товары магазина)
+   ========================================================================== */
+
+.tja-nav__link.is-current { color: var(--red-dark); }
+.tja-nav__link.is-current::after { transform: scaleX(1); }
+
+/* --- хлебные крошки --- */
+.tja-kroshki { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin: 0 0 22px; font-size: 0.86rem; font-weight: 600; color: var(--silver-dark); }
+.tja-kroshki a { color: var(--ink-soft); text-decoration: none; border-bottom: 1px solid var(--line-strong); padding: 10px 0 2px; }
+.tja-kroshki a:hover { color: var(--red-dark); border-color: var(--red); }
+.tja-kroshki [aria-current] { color: var(--silver-dark); padding: 10px 0 2px; }
+.tja-kroshki > span[aria-hidden] { color: var(--silver); }
+
+/* --- первый экран страницы --- */
+.tja-ph { position: relative; overflow: hidden; background: #FFFFFF; padding: 22px 0 64px; border-bottom: 1px solid var(--line); }
+.tja-ph__grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr); gap: 48px; align-items: center; }
+.tja-ph__title { margin: 0 0 18px; font-size: clamp(2.2rem, 4.6vw, 3.7rem); font-weight: 800; line-height: 1.04; letter-spacing: -0.025em; text-wrap: balance; }
+.tja-ph__title em { font-style: normal; color: var(--red); }
+.tja-ph__lead { margin: 0 0 24px; font-size: clamp(1.05rem, 1.5vw, 1.25rem); font-weight: 600; line-height: 1.5; color: var(--ink-soft); max-width: 46ch; }
+.tja-ph .tja-chips { margin-bottom: 28px; }
+.tja-ph__go { display: flex; flex-wrap: wrap; gap: 12px; }
+.tja-ph__geo { justify-self: center; text-align: center; user-select: none; }
+.tja-ph__geo b { display: block; font-family: var(--font-geo); font-weight: 700; font-size: clamp(3.4rem, 8vw, 7rem); line-height: 1.1; color: var(--red); text-shadow: 6px 8px 0 var(--red-soft); }
+.tja-ph__geo span { display: inline-block; margin-top: 6px; font-family: var(--font-hand); font-size: clamp(1.3rem, 2vw, 1.7rem); color: var(--ink-soft); transform: rotate(-3deg); }
+.tja-ph__img { justify-self: center; width: 100%; max-width: 380px; margin: 0; }
+.tja-ph__img img { display: block; width: 100%; height: auto; border-radius: var(--radius-xl); border: 1.5px solid var(--ink); box-shadow: 12px 14px 0 var(--red-soft); }
+
+/* --- абзацы --- */
+.tja-tekst { max-width: 72ch; font-size: 1.04rem; line-height: 1.65; color: var(--ink-soft); }
+.tja-tekst p { margin: 0 0 14px; }
+.tja-tekst p:last-child { margin-bottom: 0; }
+.tja-tekst strong { color: var(--ink); }
+
+/* --- пункты с ромбиком --- */
+.tja-spisok { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+.tja-spisok li { position: relative; padding: 20px 20px 20px 52px; background: #FFFFFF; border: 1px solid var(--line-strong); border-radius: var(--radius-lg); font-size: 1rem; font-weight: 600; line-height: 1.45; }
+.tja-sec--white .tja-spisok li { background: var(--bg); border-color: var(--line); }
+.tja-spisok li::before { content: ""; position: absolute; left: 22px; top: 26px; width: 12px; height: 12px; border-radius: 3px; background: var(--red); transform: rotate(45deg); }
+
+/* --- карточки-переходы на другие страницы --- */
+.tja-hub { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 16px; }
+.tja-hub__card { position: relative; display: flex; flex-direction: column; gap: 10px; min-height: 190px; padding: 24px 24px 22px; background: #FFFFFF; border: 1.5px solid var(--ink); border-radius: var(--radius-xl); color: var(--ink); text-decoration: none; transition: transform 0.35s var(--ease-spring), box-shadow 0.35s var(--ease-spring); }
+.tja-sec--white .tja-hub__card { background: var(--bg); }
+.tja-hub__card:hover { transform: translateY(-4px); box-shadow: 10px 12px 0 var(--red-soft); }
+.tja-hub__tag { align-self: flex-start; padding: 4px 10px; border-radius: var(--radius-pill); background: var(--red-dark); color: #FFFFFF; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; }
+.tja-hub__card strong { font-size: 1.32rem; font-weight: 800; line-height: 1.2; }
+.tja-hub__card p { margin: 0; flex: 1; font-size: 0.98rem; line-height: 1.5; color: var(--ink-soft); }
+.tja-hub__go { align-self: flex-start; display: inline-flex; align-items: center; gap: 10px; min-height: 44px; font-weight: 800; }
+.tja-hub__go::after { content: "→"; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--red); color: #FFFFFF; font-weight: 800; transition: transform 0.3s var(--ease-spring); }
+.tja-hub__card:hover .tja-hub__go::after { transform: translateX(4px); }
+
+/* --- тарифы --- */
+.tja-tarify { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; align-items: stretch; }
+.tja-tarif { display: flex; flex-direction: column; gap: 14px; padding: 24px; background: #FFFFFF; border: 1.5px solid var(--ink); border-radius: var(--radius-xl); }
+.tja-sec--white .tja-tarif { background: var(--bg); }
+.tja-tarif--main { background: var(--ink) !important; color: #FFFFFF; border-color: var(--ink); }
+.tja-tarif__top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.tja-tarif__lvl { padding: 5px 12px; border-radius: var(--radius-pill); background: var(--red-dark); color: #FFFFFF; font-size: 0.8rem; font-weight: 800; letter-spacing: 0.04em; }
+.tja-tarif__kind { font-size: 0.82rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--silver-dark); }
+.tja-tarif--main .tja-tarif__kind { color: var(--silver); }
+.tja-tarif__name { margin: 0; font-size: 1.5rem; font-weight: 800; line-height: 1.15; }
+.tja-tarif__price { margin: 0; font-size: 1.12rem; font-weight: 800; color: var(--red-dark); }
+.tja-tarif--main .tja-tarif__price { color: #FF6B6B; }
+.tja-tarif__list { list-style: none; margin: 0; padding: 14px 0 0; border-top: 1px solid var(--line-strong); display: grid; gap: 8px; flex: 1; align-content: start; }
+.tja-tarif--main .tja-tarif__list { border-color: rgba(255, 255, 255, 0.22); }
+.tja-tarif__list li { position: relative; padding-left: 20px; font-size: 0.95rem; font-weight: 600; line-height: 1.45; }
+.tja-tarif__list li::before { content: ""; position: absolute; left: 1px; top: 0.55em; width: 8px; height: 8px; border-radius: 2px; background: var(--red); transform: rotate(45deg); }
+.tja-tarif .tja-cta { align-self: stretch; }
+.tja-tarif--main .tja-cta--ghost { color: #FFFFFF; border-color: #FFFFFF; }
+.tja-note { margin: 18px 0 0; font-size: 0.92rem; color: var(--silver-dark); }
+
+/* --- раскрывающиеся программы --- */
+.tja-prog { display: grid; gap: 12px; }
+.tja-prog__item { background: #FFFFFF; border: 1.5px solid var(--ink); border-radius: var(--radius-lg); overflow: hidden; }
+.tja-sec--white .tja-prog__item { background: var(--bg); }
+.tja-prog__item > summary { display: flex; align-items: center; gap: 14px; min-height: 64px; padding: 14px 20px; cursor: pointer; list-style: none; font-size: 1.12rem; font-weight: 800; }
+.tja-prog__item > summary::-webkit-details-marker { display: none; }
+.tja-prog__item > summary small { margin-left: auto; font-size: 0.85rem; font-weight: 700; color: var(--silver-dark); }
+.tja-prog__item > summary::after { content: "+"; flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--red); color: #FFFFFF; font-size: 1.3rem; font-weight: 700; transition: transform 0.3s var(--ease-spring); }
+.tja-prog__item[open] > summary::after { transform: rotate(45deg); }
+.tja-prog__body { padding: 4px 20px 22px; }
+.tja-prog__body > p { margin: 0 0 14px; max-width: 72ch; color: var(--ink-soft); line-height: 1.55; }
+.tja-prog__list { margin: 0; padding: 0; list-style: none; columns: 2; column-gap: 32px; counter-reset: tema; }
+.tja-prog__list li { break-inside: avoid; position: relative; padding: 7px 0 7px 46px; border-bottom: 1px solid var(--line); font-size: 0.95rem; line-height: 1.45; counter-increment: tema; }
+.tja-prog__list li::before { content: counter(tema); position: absolute; left: 0; top: 6px; width: 32px; text-align: right; font-weight: 800; color: var(--red-dark); }
+.tja-prog__list li.is-bonus { counter-increment: none; font-weight: 700; }
+.tja-prog__list li.is-bonus::before { content: "★"; }
+.tja-geo { font-family: var(--font-geo); font-weight: 600; }
+
+/* --- тёмная полоса с кнопками --- */
+.tja-band { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 28px; align-items: center; padding: 40px 44px; background: var(--ink); color: #FFFFFF; border-radius: var(--radius-xl); background-image: radial-gradient(circle at 92% 0%, rgba(252, 3, 4, 0.38), transparent 46%); }
+.tja-band h2 { margin: 0 0 10px; font-size: clamp(1.5rem, 2.6vw, 2.1rem); font-weight: 800; line-height: 1.15; }
+.tja-band p { margin: 0; max-width: 60ch; color: #E4E4E6; line-height: 1.55; }
+.tja-band__go { display: flex; flex-wrap: wrap; gap: 12px; }
+.tja-band .tja-cta--ghost { color: #FFFFFF; border-color: #FFFFFF; }
+
+/* --- товары магазина --- */
+.tja-tovary { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 14px; }
+.tja-tovar { display: flex; flex-direction: column; gap: 10px; padding: 20px; background: #FFFFFF; border: 1px solid var(--line-strong); border-radius: var(--radius-lg); }
+.tja-tovar strong { font-size: 1.05rem; line-height: 1.3; }
+.tja-tovar p { margin: 0; flex: 1; font-size: 0.92rem; color: var(--ink-soft); line-height: 1.5; }
+.tja-tovar__price { font-weight: 800; color: var(--red-dark); }
+
+.tja-sec__sub { margin: -14px 0 26px; max-width: 70ch; font-size: 1.02rem; line-height: 1.55; color: var(--ink-soft); }
+
+@media (max-width: 900px) {
+  .tja-ph__grid { grid-template-columns: minmax(0, 1fr); gap: 26px; }
+  .tja-ph__geo { justify-self: start; text-align: left; }
+  .tja-band { grid-template-columns: minmax(0, 1fr); padding: 30px 26px; }
+}
+@media (max-width: 720px) {
+  .tja-ph { padding: 12px 0 40px; }
+  .tja-ph__go .tja-cta { flex: 1 1 100%; }
+  .tja-ph__geo { display: none; }
+  .tja-prog__list { columns: 1; }
+  .tja-prog__item > summary { padding: 12px 14px; font-size: 1.02rem; }
+  .tja-prog__item > summary small { display: none; }
+  .tja-prog__body { padding: 0 14px 16px; }
+  .tja-tarif { padding: 20px; }
+  .tja-band__go .tja-cta { flex: 1 1 100%; }
+}
+.tja-band .tja-cta--ghost, .tja-tarif--main .tja-cta--ghost { background: transparent; }
+.tja-band .tja-cta--ghost:hover, .tja-tarif--main .tja-cta--ghost:hover { background: #FFFFFF; color: var(--ink); }
+
+/* 13.12 — влито из _stranicy/dop-2.css (магазин на телефоне) */
+/* dop-2.css — помощник №2 (magazin.html), 13.12.2026. Влить в stranica.css после блока «товары магазина».
+   На телефоне 22 товара в один столбец по ~170 px — слишком длинно: карточка становится строкой
+   «название / цена слева — кнопка справа». Только для .tja-tovary--plotno (страница магазина). */
+@media (max-width: 720px) {
+  .tja-tovary--plotno { gap: 10px; }
+  .tja-tovary--plotno .tja-tovar { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 4px 14px; padding: 14px 14px 14px 18px; }
+  .tja-tovary--plotno .tja-tovar strong { grid-column: 1; font-size: 1rem; overflow-wrap: anywhere; }
+  .tja-tovary--plotno .tja-tovar p { grid-column: 1; }
+  .tja-tovary--plotno .tja-tovar .tja-cta { grid-column: 2; grid-row: 1 / span 2; min-height: 44px; padding: 8px 16px; font-size: 0.9rem; }
+}
+
+/* 13.12 — влито из _stranicy/dop-3.css (о школе, контакты, статьи, длинные грузинские слова) */
+/* ==========================================================================
+   dop-3.css — стили помощника №3 для подстраниц Tamarjoba-13 (13.12.2026). Влить в stranica.css.
+   .tja-pismo   — Тамара: фото + письмо (o-shkole.html)
+   .tja-prepody — карточки педагогов с текстом о себе (o-shkole.html)
+   .tja-soc     — плитки соцсетей (kontakty.html)
+   .tja-statya  — карточка статьи (stati.html)
+   .tja-citata, .tja-vina — цитата и сорта в статье (stati-vinodelie.html)
+   ========================================================================== */
+
+/* --- Тамара: фото + письмо --- */
+.tja-pismo { display: grid; grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr); gap: 56px; align-items: center; }
+.tja-pismo__foto { margin: 0; justify-self: center; width: 100%; max-width: 340px; }
+.tja-pismo__foto img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 12%; background: #EFEFEF; border: 2px solid var(--ink); border-radius: 170px 170px 22px 22px; box-shadow: 12px 14px 0 var(--red-soft); }
+.tja-pismo__hi { margin: 0 0 14px; font-family: var(--font-hand); font-size: clamp(1.8rem, 3vw, 2.4rem); line-height: 1.1; color: var(--red-dark); transform: rotate(-2deg); transform-origin: left center; }
+.tja-pismo .tja-tekst { font-size: 1.1rem; }
+
+/* --- карточки педагогов --- */
+.tja-prepody { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 16px; align-items: start; }
+.tja-prepod { display: flex; flex-direction: column; gap: 10px; padding: 14px 14px 22px; background: #FFFFFF; border: 1px solid var(--line-strong); border-radius: var(--radius-lg); }
+.tja-prepod > p { padding: 0 8px; }
+.tja-prepod__top { display: flex; flex-direction: column; gap: 14px; margin-bottom: 2px; }
+.tja-prepod__img { display: block; width: 100%; height: auto; aspect-ratio: 5 / 4; object-fit: cover; object-position: 50% 22%; border-radius: 16px; background: #EFEFEF; }
+.tja-prepod__name { margin: 0; padding: 0 8px; font-size: 1.22rem; font-weight: 800; line-height: 1.2; }
+.tja-prepod__quote { margin: 0; font-weight: 700; line-height: 1.45; color: var(--red-dark); }
+.tja-prepod p:not(.tja-prepod__quote) { margin: 0; font-size: 0.95rem; line-height: 1.55; color: var(--ink-soft); }
+
+/* --- соцсети --- */
+.tja-soc { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1.14fr) minmax(0, 1fr) minmax(0, 1.14fr); gap: 14px; }
+.tja-soc__a { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "name go" "nick go"; align-items: center; column-gap: 14px; min-height: 88px; padding: 16px 18px 16px 22px; background: #FFFFFF; border: 1.5px solid var(--ink); border-radius: var(--radius-lg); color: var(--ink); text-decoration: none; transition: transform 0.35s var(--ease-spring), box-shadow 0.35s var(--ease-spring); }
+.tja-soc__a:hover { transform: translateY(-3px); box-shadow: 8px 10px 0 var(--red-soft); }
+.tja-soc__name { grid-area: name; font-size: 1.15rem; font-weight: 800; }
+.tja-soc__nick { grid-area: nick; font-size: 0.92rem; font-weight: 600; color: var(--silver-dark); overflow-wrap: anywhere; }
+.tja-soc__go { grid-area: go; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--red); color: #FFFFFF; font-weight: 800; transition: transform 0.3s var(--ease-spring); }
+.tja-soc__a:hover .tja-soc__go { transform: translate(2px, -2px); }
+
+/* --- карточка статьи --- */
+.tja-statya { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.9fr); gap: 36px; align-items: center; padding: 34px 36px; background: #FFFFFF; border: 1.5px solid var(--ink); border-radius: var(--radius-xl); color: var(--ink); text-decoration: none; transition: transform 0.35s var(--ease-spring), box-shadow 0.35s var(--ease-spring); }
+.tja-statya:hover { transform: translateY(-4px); box-shadow: 10px 12px 0 var(--red-soft); }
+.tja-statya__main { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+.tja-statya__title { font-size: clamp(1.6rem, 2.8vw, 2.3rem); font-weight: 800; line-height: 1.12; }
+.tja-statya__main p { margin: 0; max-width: 54ch; font-size: 1.02rem; line-height: 1.55; color: var(--ink-soft); }
+.tja-statya:hover .tja-hub__go::after { transform: translateX(4px); }
+.tja-statya__parts { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.tja-statya__parts li { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 14px; align-items: center; padding: 12px 16px; background: var(--bg); border-radius: var(--radius-md); }
+.tja-statya__parts b { font-size: 1.35rem; font-weight: 800; color: var(--red-dark); }
+.tja-statya__parts span { font-size: 0.92rem; font-weight: 600; line-height: 1.4; color: var(--ink-soft); }
+
+/* --- статья: цитата и сорта --- */
+.tja-citata { margin: 30px 0 0; max-width: 72ch; padding: 6px 0 6px 26px; border-left: 3px solid var(--red); }
+.tja-citata p { margin: 0; font-size: clamp(1.15rem, 1.8vw, 1.4rem); font-weight: 700; line-height: 1.5; color: var(--ink); }
+.tja-vina__h { margin: 0 0 14px; }
+.tja-vina { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.94fr) minmax(0, 1.12fr); gap: 14px; }
+.tja-vina li { display: flex; flex-direction: column; gap: 8px; padding: 20px 22px; background: var(--bg); border: 1px solid var(--line); border-top: 4px solid var(--red-dark); border-radius: var(--radius-md); }
+.tja-vina strong { font-size: 1.15rem; font-weight: 800; }
+.tja-vina span { font-size: 0.95rem; line-height: 1.5; color: var(--ink-soft); }
+
+@media (max-width: 900px) {
+  .tja-pismo { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .tja-pismo__foto { justify-self: start; max-width: 260px; }
+  .tja-statya { grid-template-columns: minmax(0, 1fr); gap: 24px; padding: 26px 22px; }
+  .tja-vina { grid-template-columns: minmax(0, 1fr); }
+  .tja-soc { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+}
+@media (max-width: 720px) {
+  .tja-pismo__foto { max-width: 200px; }
+  .tja-pismo .tja-tekst { font-size: 1rem; }
+  .tja-prepody { grid-template-columns: minmax(0, 1fr); }
+  .tja-prepod { padding: 18px; }
+  .tja-prepod > p, .tja-prepod__name { padding: 0; }
+  .tja-prepod__top { flex-direction: row; align-items: center; gap: 16px; }
+  .tja-prepod__img { flex: none; width: 76px; height: 76px; aspect-ratio: auto; border-radius: 18px; border: 1.5px solid var(--ink); }
+  .tja-soc { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .tja-soc__a { min-height: 72px; }
+  .tja-statya__parts li { grid-template-columns: 92px minmax(0, 1fr); }
+  .tja-statya__parts b { font-size: 1.15rem; }
+}
+
+/* --- кнопка тарифа всегда внизу карточки (карточки без списка: доступ к тренажёру) --- */
+.tja-tarif > .tja-cta:last-child { margin-top: auto; }
+
+/* --- длинное грузинское слово в первом экране (8+ букв) не вылезает за край --- */
+.tja-ph__geo--long b { font-size: clamp(2.6rem, 5.4vw, 5.2rem); }
+.tja-ph__geo--xlong b { font-size: clamp(2.2rem, 3.8vw, 3.6rem); }
