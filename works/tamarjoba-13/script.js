@@ -718,17 +718,25 @@
   var submitBtn = document.getElementById('tja-submit-btn');
   var bookingForm = document.getElementById('tja-booking-form');
   var formOk = document.getElementById('tja-form-ok');
-  if (consentChk && submitBtn) consentChk.addEventListener('change', function () { submitBtn.disabled = !consentChk.checked; });
+  if (consentChk) consentChk.addEventListener('change', function () {
+    var kn = document.querySelectorAll('#tja-booking-form [data-kanal]');
+    for (var k = 0; k < kn.length; k++) kn[k].disabled = !consentChk.checked;
+  });
+  /* 14.12 (слово школы): школа сама не связывается — форма открывает WhatsApp или Telegram с готовым сообщением */
   if (bookingForm) {
     bookingForm.addEventListener('submit', function (e) {
       e.preventDefault();
-      var nameVal = (document.getElementById('tja-inp-name') || {}).value || 'Гость';
+      var nameVal = ((document.getElementById('tja-inp-name') || {}).value || '').trim();
       var courseVal = (document.getElementById('tja-select-course') || {}).value || 'Помогите выбрать формат';
-      var contactVal = (document.getElementById('tja-inp-contact') || {}).value || '';
-      var channelVal = (document.getElementById('tja-select-channel') || {}).value || 'WhatsApp';
-      if (formOk) {
-        formOk.hidden = false;
-        formOk.textContent = 'გამარჯობა, ' + nameVal + '! Заявка «' + courseVal + '» принята. Школа напишет вам в ' + channelVal + ' (' + contactVal + ') в ближайшее время.';
+      var text = 'Здравствуйте!' + (nameVal ? ' Меня зовут ' + nameVal + '.' : '') + ' Хочу записаться: ' + courseVal + '.';
+      var tg = e.submitter && e.submitter.getAttribute('data-kanal') === 'tg';
+      if (tg) {
+        try { navigator.clipboard.writeText(text); } catch (er) {}
+        window.open('https://t.me/tamarjobasales', '_blank', 'noopener');
+        if (formOk) { formOk.hidden = false; formOk.textContent = 'Сообщение скопировано — вставьте его в чат Telegram и отправьте.'; }
+      } else {
+        window.open('https://wa.me/995551160580?text=' + encodeURIComponent(text), '_blank', 'noopener');
+        if (formOk) formOk.hidden = true;
       }
       playTone(659.25, 0.3, 'triangle');
     });

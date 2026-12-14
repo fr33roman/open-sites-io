@@ -1146,3 +1146,14 @@ html.tja-lb-open, html.tja-lb-open body { overflow: hidden; }
   .tja-kids .tja-kids__pos { grid-template-columns: minmax(0, 1fr); gap: 12px; }
   .tja-kids .tja-kids__p { flex-direction: column; align-items: stretch; padding: 16px; }
 }
+
+/* 14.12 — правки школы: шаги видеокурсов — ссылки на курсы, форма записи ведёт в мессенджер */
+.tja-way__a { display: flex; flex-direction: column; justify-content: flex-end; gap: 6px; height: 100%; color: inherit; text-decoration: none; }
+.tja-way__s { transition: transform 0.3s var(--ease-spring), border-color 0.3s; padding: 0; }
+.tja-way__a { padding: 18px 18px 20px; min-height: inherit; }
+.tja-way__s:hover { transform: translateY(-3px); border-color: var(--red); }
+.tja-way__go { align-self: flex-start; display: grid; place-items: center; width: 30px; height: 30px; margin-top: 4px; border-radius: 50%; background: var(--red); color: #FFFFFF; font-weight: 800; }
+.tja-form__go { display: flex; flex-wrap: wrap; gap: 12px; }
+.tja-form__go .tja-cta { flex: 1 1 220px; }
+.tja-rowlist strong a { color: inherit; text-decoration: underline; text-decoration-color: var(--red); text-underline-offset: 3px; }
+.tja-shop__price s { color: var(--silver-dark); font-weight: 600; margin-right: 6px; }

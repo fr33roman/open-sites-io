@@ -24,7 +24,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Neucha&family=Noto+Serif+Georgian:wght@600;700&family=Open+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261214b">
+  <link rel="stylesheet" href="styles.css?v=20261214c">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -226,11 +226,11 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
           <h2 class="tja-h2 tja-h2--long">Пример маршрута изучения грузинского языка в школе Tamarjoba по видеокурсам</h2>
         </div>
         <ol class="tja-way tja-rv">
-          <li class="tja-way__s"><span class="tja-way__n">Шаг 1</span><strong>Видеокурс «Алфавит»</strong></li>
-          <li class="tja-way__s"><span class="tja-way__n">Шаг 2</span><strong>Gamarjoba Start: первые шаги</strong></li>
-          <li class="tja-way__s"><span class="tja-way__n">Шаг 3</span><strong>Gamarjoba Start: говорю и понимаю</strong></li>
-          <li class="tja-way__s"><span class="tja-way__n">Шаг 4</span><strong>Gamarjoba Plus: глаголы</strong></li>
-          <li class="tja-way__s"><span class="tja-way__n">Шаг 5</span><strong>Gamarjoba Plus: глаголы 2.0</strong></li>
+          <li class="tja-way__s"><a class="tja-way__a" href="videokurs-anbani.html"><span class="tja-way__n">Шаг 1</span><strong>Видеокурс «Алфавит»</strong><span class="tja-way__go" aria-hidden="true">→</span></a></li>
+          <li class="tja-way__s"><a class="tja-way__a" href="videokurs-start.html"><span class="tja-way__n">Шаг 2</span><strong>Gamarjoba Start: первые шаги</strong><span class="tja-way__go" aria-hidden="true">→</span></a></li>
+          <li class="tja-way__s"><a class="tja-way__a" href="videokurs-start.html"><span class="tja-way__n">Шаг 3</span><strong>Gamarjoba Start: говорю и понимаю</strong><span class="tja-way__go" aria-hidden="true">→</span></a></li>
+          <li class="tja-way__s"><a class="tja-way__a" href="videokurs-plus.html"><span class="tja-way__n">Шаг 4</span><strong>Gamarjoba Plus: глаголы</strong><span class="tja-way__go" aria-hidden="true">→</span></a></li>
+          <li class="tja-way__s"><a class="tja-way__a" href="videokurs-plus.html"><span class="tja-way__n">Шаг 5</span><strong>Gamarjoba Plus: глаголы 2.0</strong><span class="tja-way__go" aria-hidden="true">→</span></a></li>
         </ol>
         <div class="tja-way__cta">
           <button type="button" class="tja-cta tja-cta--ghost" data-open-modal="fmt-video">Подробнее <span class="tja-plus" aria-hidden="true">+</span></button>
@@ -555,20 +555,15 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       <div class="tja-wrap">
         <div class="tja-sec__head">
           <h2 class="tja-h2">Записаться на обучение</h2>
-          <span class="tja-sec__tag">ответим в мессенджере</span>
+          <span class="tja-sec__tag">напишите нам в мессенджер</span>
         </div>
 
         <div class="tja-book-grid">
-          <form class="tja-form tja-spot" id="tja-booking-form" action="https://t.me/tamarjobasales" method="get" target="_blank">
+          <form class="tja-form tja-spot" id="tja-booking-form">
             <div class="tja-form__fields">
               <label class="tja-field">
                 <span class="tja-field__label">Имя</span>
-                <input class="tja-input" type="text" name="name" id="tja-inp-name" placeholder="Мария" required autocomplete="given-name">
-              </label>
-
-              <label class="tja-field">
-                <span class="tja-field__label">Телефон или ник</span>
-                <input class="tja-input" type="text" name="contact" id="tja-inp-contact" placeholder="+995 ... или @username" required>
+                <input class="tja-input" type="text" name="name" id="tja-inp-name" placeholder="Мария" autocomplete="given-name">
               </label>
 
               <label class="tja-field">
@@ -584,14 +579,6 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
                 </select>
               </label>
 
-              <label class="tja-field">
-                <span class="tja-field__label">Связь</span>
-                <select class="tja-input" name="channel" id="tja-select-channel">
-                  <option value="WhatsApp">WhatsApp</option>
-                  <option value="Telegram">Telegram</option>
-                  <option value="Звонок">Звонок</option>
-                </select>
-              </label>
             </div>
 
             <label class="tja-consent">
@@ -599,7 +586,11 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
               <span>Согласен на обработку данных</span>
             </label>
 
-            <button type="submit" class="tja-cta tja-cta--red" id="tja-submit-btn" disabled>Записаться</button>
+            <div class="tja-form__go">
+              <button type="submit" class="tja-cta tja-cta--red" id="tja-submit-btn" data-kanal="wa" disabled>Написать в WhatsApp <span aria-hidden="true">↗</span></button>
+              <button type="submit" class="tja-cta tja-cta--ghost" data-kanal="tg" disabled>Написать в Telegram <span aria-hidden="true">↗</span></button>
+            </div>
+            <p class="tja-note">Откроется переписка со школой с готовым сообщением — останется нажать «Отправить».</p>
 
             <div class="tja-form__ok" id="tja-form-ok" hidden role="status"></div>
           </form>
@@ -691,7 +682,6 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       </div>
       <div class="tja-drawer__tiers" id="tja-drawer-tiers"></div>
       <ul class="tja-drawer__list" id="tja-drawer-list"></ul>
-      <button type="button" class="tja-cta tja-cta--red" id="tja-drawer-book">Записаться</button>
     </div>
   </div>
 
@@ -705,10 +695,16 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
         <button type="button" class="tja-modal__x" data-close aria-label="Закрыть окно">✕</button>
       </div>
       <ul class="tja-chips">
-        <li>до <strong>8</strong> человек в группе</li>
+        <li>от <strong>4</strong> до <strong>8</strong> человек в группе</li>
         <li><strong>60</strong> минут урок</li>
         <li><strong>2</strong> раза в неделю</li>
       </ul>
+      <ul class="tja-rowlist">
+        <li><b>A1</b><div><strong>8 уроков (1 месяц) — 280 ₾</strong><span>Программа уровня А1 рассчитана на 40 часов (5 месяцев)</span></div></li>
+        <li><b>A2</b><div><strong>8 уроков (1 месяц) — 280 ₾</strong><span>Программа уровня А2 рассчитана на 32 часа (4 месяца)</span></div></li>
+        <li><b>A2+</b><div><strong>8 уроков (1 месяц) — 280 ₾</strong><span>Программа уровня А2+ рассчитана на 40 часов (5 месяцев)</span></div></li>
+      </ul>
+      <p class="tja-note">Рабочие тетради входят в стоимость обучения.</p>
       <ul class="tja-cities">
         <li class="tja-city">
           <b class="tja-city__n">Тбилиси</b>
@@ -720,8 +716,8 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
         </li>
       </ul>
       <div class="tja-modal__cta">
-        <button type="button" class="tja-cta tja-cta--red" data-book="Живые группы: Тбилиси, Батуми">Записаться в группу</button>
-        <a class="tja-cta tja-cta--ghost" href="offline-gruppy.html">Подробнее о группах</a>
+        <a class="tja-cta tja-cta--red" href="https://forms.gle/Pzi9eVSKXcbe7eZg8" target="_blank" rel="noopener">Записаться в группу: заполнить анкету <span aria-hidden="true">↗</span></a>
+        <a class="tja-cta tja-cta--ghost" href="gruppovoe.html#offline">Подробнее о группах</a>
       </div>
     </div>
   </div>
@@ -745,6 +741,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
           <b class="tja-lv__n">A1</b>
           <div class="tja-lv__b">
             <strong>40 часов · 5 месяцев</strong>
+            <span>40 уроков 1150 ₾ / 39 000 ₽ · 8 уроков 280 ₾ / 9500 ₽</span>
             <span>4 часа разговорной практики бесплатно</span>
           </div>
         </li>
@@ -752,6 +749,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
           <b class="tja-lv__n">A2</b>
           <div class="tja-lv__b">
             <strong>32 часа · 4 месяца</strong>
+            <span>32 урока 960 ₾ / 32 000 ₽ · 8 уроков 280 ₾ / 8500 ₽</span>
             <span>3 часа разговорной практики бесплатно</span>
           </div>
         </li>
@@ -759,6 +757,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
           <b class="tja-lv__n">A2+</b>
           <div class="tja-lv__b">
             <strong>40 часов · 5 месяцев</strong>
+            <span>40 уроков 1200 ₾ / 40 500 ₽ · 8 уроков 280 ₾ / 8500 ₽</span>
             <span>4 часа разговорной практики бесплатно</span>
           </div>
         </li>
@@ -806,8 +805,8 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
           </ol>
       </div>
       <div class="tja-modal__cta">
-        <button type="button" class="tja-cta tja-cta--red" data-book="Онлайн-группы">Записаться в группу</button>
-        <a class="tja-cta tja-cta--ghost" href="online-gruppy.html">Подробнее об онлайн-группах</a>
+        <a class="tja-cta tja-cta--red" href="https://forms.gle/QF8kCFYErK3RLJED9" target="_blank" rel="noopener">Записаться в группу: заполнить анкету <span aria-hidden="true">↗</span></a>
+        <a class="tja-cta tja-cta--ghost" href="gruppovoe.html#online">Подробнее об онлайн-группах</a>
       </div>
     </div>
   </div>
@@ -817,22 +816,27 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       <div class="tja-modal__top">
         <div>
           <span class="tja-badge tja-badge--red">Форматы обучения · 1 на 1</span>
-          <h3 class="tja-modal__title" id="tja-m-fmt-indiv-t">Индивидуальные уроки</h3>
+          <h3 class="tja-modal__title" id="tja-m-fmt-indiv-t">Индивидуальное обучение</h3>
         </div>
         <button type="button" class="tja-modal__x" data-close aria-label="Закрыть окно">✕</button>
       </div>
       <ul class="tja-chips">
-        <li><strong>8</strong> уроков в пакете</li>
-        <li><strong>60</strong> минут урок</li>
-        <li>онлайн и <strong>офлайн</strong></li>
+        <li><strong>8</strong> уроков по <strong>60</strong> минут</li>
+        <li>онлайн и офлайн</li>
+        <li><strong>20 500</strong> ₽ / <strong>640</strong> ₾</li>
       </ul>
       <ul class="tja-rowlist">
-        <li><b>1</b><div><strong>Программа под вас</strong><span>Строим занятия под вашу цель и уровень.</span></div></li>
-        <li><b>2</b><div><strong>Говорят по-русски и по-грузински</strong><span>Преподаватели объясняют на понятном вам языке.</span></div></li>
-        <li><b>3</b><div><strong>Разговорная практика и произношение</strong><span>Живая речь с первого урока.</span></div></li>
+        <li><b>1</b><div><strong>Наши преподаватели — носители как грузинского, так и русского языков</strong></div></li>
+        <li><b>2</b><div><strong>Возможность отточить произношение и активно практиковать разговорные навыки</strong></div></li>
+        <li><b>3</b><div><strong>Персонализированная адаптация обучения к индивидуальным потребностям</strong></div></li>
+      </ul>
+      <ul class="tja-chips">
+        <li>Бесплатный пробный 20-минутный урок с учителем</li>
+        <li>🎁 16 уроков — <strong>1</strong> урок в подарок</li>
+        <li>🎁 24 урока — <strong>2</strong> урока в подарок</li>
       </ul>
       <div class="tja-modal__cta">
-        <button type="button" class="tja-cta tja-cta--red" data-book="Индивидуальные уроки">Записаться</button>
+        <a class="tja-cta tja-cta--red" data-wa="Здравствуйте, хочу записаться на индивидуальный пробный урок" href="https://wa.me/995551160580" target="_blank" rel="noopener">Записаться на пробный урок в WhatsApp <span aria-hidden="true">↗</span></a>
         <a class="tja-cta tja-cta--ghost" href="individualnoe.html">Подробнее</a>
       </div>
     </div>
@@ -843,22 +847,23 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       <div class="tja-modal__top">
         <div>
           <span class="tja-badge tja-badge--red">Видеокурсы · уроки около 15 минут</span>
-          <h3 class="tja-modal__title" id="tja-m-fmt-video-t">Видеокурсы</h3>
+          <h3 class="tja-modal__title" id="tja-m-fmt-video-t">Видеокурсы с Тамарой</h3>
         </div>
         <button type="button" class="tja-modal__x" data-close aria-label="Закрыть окно">✕</button>
       </div>
+      <p class="tja-drawer__lead">От первых слов до уверенного общения — выбирайте свой уровень и начинайте учиться!</p>
       <ul class="tja-rowlist">
-        <li><b>1</b><div><strong>Видеокурс «Алфавит»</strong></div></li>
-        <li><b>2</b><div><strong>Gamarjoba Start: первые шаги</strong></div></li>
-        <li><b>3</b><div><strong>Gamarjoba Start: говорю и понимаю</strong></div></li>
-        <li><b>4</b><div><strong>Gamarjoba Plus: глаголы</strong></div></li>
-        <li><b>5</b><div><strong>Gamarjoba Plus: глаголы 2.0</strong></div></li>
+        <li><b>1</b><div><strong><a href="videokurs-anbani.html">Алфавит</a></strong><span>Научитесь читать и писать по-грузински, освоите алфавит и правильное произношение букв.</span></div></li>
+        <li><b>2</b><div><strong><a href="videokurs-start.html">Базовый уровень — Gamarjoba Start</a></strong><span>Освоите базовую грамматику, научитесь строить простые предложения, знакомиться, здороваться, задавать вопросы и рассказывать о себе.</span></div></li>
+        <li><b>3</b><div><strong><a href="videokurs-plus.html">Продвинутый уровень — Gamarjoba Plus</a></strong><span>Расширите словарный запас, освоите основные глагольные формы и времена, научитесь строить более сложные предложения.</span></div></li>
       </ul>
-      <p class="tja-note">Платформа Gurucan, оплата любой картой, можно купить отдельный модуль.</p>
+      <ul class="tja-chips">
+        <li>уроки около <strong>15</strong> минут</li>
+        <li>гибкий график</li>
+        <li>оплата Visa или Mastercard любой страны</li>
+      </ul>
       <div class="tja-modal__cta">
-        <a class="tja-cta tja-cta--red" href="#shop">Цены в магазине</a>
-        <button type="button" class="tja-cta tja-cta--ghost" data-book="Видеокурсы">Записаться</button>
-        <a class="tja-cta tja-cta--ghost" href="videokursy.html">Все видеокурсы</a>
+        <a class="tja-cta tja-cta--red" href="videokursy.html">Программа и цены</a>
       </div>
     </div>
   </div>
@@ -872,16 +877,16 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
         </div>
         <button type="button" class="tja-modal__x" data-close aria-label="Закрыть окно">✕</button>
       </div>
-      <p class="tja-drawer__lead">Комплект из трёх книг: тесты с переводом на русский.</p>
+      <p class="tja-drawer__lead">Тесты с переводом на русский язык.</p>
       <ul class="tja-rowlist">
-        <li><b>1</b><div><strong>Тесты по основам права</strong></div></li>
-        <li><b>2</b><div><strong>Тесты по истории</strong></div></li>
-        <li><b>3</b><div><strong>Тесты по грузинскому языку</strong></div></li>
+        <li><b>1</b><div><strong>Комплект: право, история, грузинский язык</strong><span>19 900 ₽ / 650 ₾</span></div></li>
+        <li><b>2</b><div><strong>Тесты по грузинскому языку</strong><span>8 900 ₽ / 280 ₾</span></div></li>
+        <li><b>3</b><div><strong>Тесты по основам права Грузии</strong><span>8 900 ₽ / 280 ₾</span></div></li>
+        <li><b>4</b><div><strong>Тесты по истории Грузии</strong><span>8 900 ₽ / 280 ₾</span></div></li>
       </ul>
-      <p class="tja-note">Книги можно взять по отдельности.</p>
       <div class="tja-modal__cta">
-        <button type="button" class="tja-cta tja-cta--red" data-book="Гражданство">Бесплатная консультация</button>
-        <a class="tja-cta tja-cta--ghost" href="grazhdanstvo.html">Всё о подготовке</a>
+        <a class="tja-cta tja-cta--red" data-wa="Здравствуйте! Хочу купить печатные тесты на гражданство" href="https://wa.me/995551160580" target="_blank" rel="noopener">Купить в WhatsApp <span aria-hidden="true">↗</span></a>
+        <a class="tja-cta tja-cta--ghost" href="grazhdanstvo-samostoyatelno.html">Подробнее</a>
       </div>
     </div>
   </div>
@@ -895,18 +900,16 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
         </div>
         <button type="button" class="tja-modal__x" data-close aria-label="Закрыть окно">✕</button>
       </div>
-      <p class="tja-drawer__lead">Полный аналог печатных тестов.</p>
+      <p class="tja-drawer__lead">Полный аналог печатных тестов: язык с мини-словарём, основы права и история Грузии с переводом на русский.</p>
       <ul class="tja-rowlist">
-        <li><b>1</b><div><strong>Экзаменационный режим</strong></div></li>
-        <li><b>2</b><div><strong>Учебный режим с переводом</strong></div></li>
-        <li><b>3</b><div><strong>Режим без перевода</strong></div></li>
+        <li><b>1</b><div><strong>Доступ на 1 месяц</strong><span>8 500 ₽ / 280 ₾</span></div></li>
+        <li><b>3</b><div><strong>Доступ на 3 месяца</strong><span>10 800 ₽ / 380 ₾</span></div></li>
+        <li><b>6</b><div><strong>Доступ на 6 месяцев</strong><span>13 200 ₽ / 440 ₾</span></div></li>
       </ul>
-      <ul class="tja-chips">
-        <li>доступ на <strong>1</strong>, <strong>3</strong> или <strong>6</strong> месяцев</li>
-      </ul>
+      <p class="tja-note">Экзаменационный режим, учебный режим с переводом и режим без перевода.</p>
       <div class="tja-modal__cta">
-        <button type="button" class="tja-cta tja-cta--red" data-book="Гражданство">Бесплатная консультация</button>
-        <a class="tja-cta tja-cta--ghost" href="grazhdanstvo.html">Всё о подготовке</a>
+        <a class="tja-cta tja-cta--red" data-wa="Здравствуйте! Хочу купить доступ к онлайн-тренажёру" href="https://wa.me/995551160580" target="_blank" rel="noopener">Купить в WhatsApp <span aria-hidden="true">↗</span></a>
+        <a class="tja-cta tja-cta--ghost" href="grazhdanstvo-samostoyatelno.html">Подробнее</a>
       </div>
     </div>
   </div>
@@ -915,16 +918,27 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     <div class="tja-modal">
       <div class="tja-modal__top">
         <div>
-          <span class="tja-badge tja-badge--red">Гражданство</span>
+          <span class="tja-badge tja-badge--red">Гражданство · 6 месяцев</span>
           <h3 class="tja-modal__title" id="tja-m-cit-pack-t">Пакет «Гражданство под ключ»</h3>
         </div>
         <button type="button" class="tja-modal__x" data-close aria-label="Закрыть окно">✕</button>
       </div>
-      <p class="tja-drawer__lead">Состав пакета и условия расскажет менеджер школы</p>
+      <p class="tja-drawer__lead">С нуля до уверенного прохождения экзамена на гражданство — индивидуально, с личным куратором школы.</p>
+      <ul class="tja-rowlist">
+        <li><b>1</b><div><strong>Диагностика знаний</strong><span>Уровень, срок подготовки и персональный план.</span></div></li>
+        <li><b>2</b><div><strong>Алфавит</strong><span>Если вы начинаете с нуля.</span></div></li>
+        <li><b>3</b><div><strong>База языка — 3 месяца</strong><span>Только то, что пригодится на экзамене.</span></div></li>
+        <li><b>4</b><div><strong>Подготовка по авторской программе — 3 месяца</strong><span>Задания, форматы ответов, практика.</span></div></li>
+        <li><b>5</b><div><strong>Подготовка к собеседованию</strong><span>Сценарии диалогов и уверенные ответы.</span></div></li>
+      </ul>
+      <ul class="tja-chips">
+        <li>бонус: онлайн-тренажёр на <strong>6</strong> месяцев</li>
+        <li>бонус: рабочие тетради и тесты</li>
+      </ul>
+      <p class="tja-note"><s>4900 лари / 145 200 рублей</s> · со скидкой <strong>4100 лари / 120 000 рублей</strong></p>
       <div class="tja-modal__cta">
-        <a class="tja-cta tja-cta--red" data-wa="Здравствуйте! Хочу узнать о пакете «Гражданство под ключ»" href="https://wa.me/995551160580" target="_blank" rel="noopener">Узнать о пакете <span aria-hidden="true">↗</span></a>
-        <button type="button" class="tja-cta tja-cta--ghost" data-book="Гражданство">Бесплатная консультация</button>
-        <a class="tja-cta tja-cta--ghost" href="grazhdanstvo.html">Всё о подготовке</a>
+        <a class="tja-cta tja-cta--red" data-wa="Здравствуйте! Хочу купить пакет «Гражданство под ключ»" href="https://wa.me/995551160580" target="_blank" rel="noopener">Купить со скидкой в WhatsApp <span aria-hidden="true">↗</span></a>
+        <a class="tja-cta tja-cta--ghost" href="grazhdanstvo-pod-klyuch.html">Подробнее</a>
       </div>
     </div>
   </div>
@@ -986,49 +1000,93 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       <div class="tja-modal__top">
         <div>
           <span class="tja-badge tja-badge--red">Магазин школы</span>
-          <h3 class="tja-modal__title" id="tja-m-shop-t">Пособия, курсы и тесты</h3>
+          <h3 class="tja-modal__title" id="tja-m-shop-t">Магазин школы</h3>
         </div>
         <button type="button" class="tja-modal__x" data-close aria-label="Закрыть окно">✕</button>
       </div>
       <ul class="tja-shop">
         <li class="tja-shop__item">
-          <div class="tja-shop__info">
-            <strong>Пособие «Грузинский для детей»</strong>
-            <span>Печатная версия. 16 уроков, все 33 буквы, прописи, аудио по кодам.</span>
-          </div>
+          <div class="tja-shop__info"><strong>Первый грузинский планер</strong></div>
           <div class="tja-shop__buy">
-            <span class="tja-shop__price">50 лари</span>
-            <a class="tja-cta tja-cta--red" data-order="Пособие «Грузинский для детей» (печатная версия)" href="https://wa.me/995551160580" target="_blank" rel="noopener">Заказать</a>
+            <span class="tja-shop__price"><s>1 850 ₽</s> 1 100 ₽</span>
+            <a class="tja-cta tja-cta--red" href="https://tamarjoba.com/o/bc5b1b/" target="_blank" rel="noopener">Купить</a>
           </div>
         </li>
         <li class="tja-shop__item">
-          <div class="tja-shop__info">
-            <strong>Видеокурсы</strong>
-            <span>Уроки по 15 минут. Можно купить отдельный модуль.</span>
-          </div>
+          <div class="tja-shop__info"><strong>Тесты по основам права Грузии</strong></div>
           <div class="tja-shop__buy">
-            <span class="tja-shop__price">160 лари<small>60 $ · 3 980 ₽ за модуль</small></span>
-            <a class="tja-cta tja-cta--red" data-order="Видеокурсы" href="https://wa.me/995551160580" target="_blank" rel="noopener">Заказать</a>
+            <span class="tja-shop__price">8 500 ₽</span>
+            <a class="tja-cta tja-cta--red" href="https://tamarjoba.com/o/bc4684/" target="_blank" rel="noopener">Купить</a>
           </div>
         </li>
         <li class="tja-shop__item">
-          <div class="tja-shop__info">
-            <strong>Печатные тесты к экзамену на гражданство</strong>
-            <span>С переводами. Цену назовёт школа.</span>
-          </div>
+          <div class="tja-shop__info"><strong>Тесты по истории Грузии</strong></div>
           <div class="tja-shop__buy">
-            <span class="tja-shop__price tja-shop__price--ask">по запросу</span>
-            <a class="tja-cta tja-cta--red" data-order="Печатные тесты к экзамену на гражданство" href="https://wa.me/995551160580" target="_blank" rel="noopener">Заказать</a>
+            <span class="tja-shop__price">8 500 ₽</span>
+            <a class="tja-cta tja-cta--red" href="https://tamarjoba.com/o/bc4682/" target="_blank" rel="noopener">Купить</a>
           </div>
         </li>
         <li class="tja-shop__item">
-          <div class="tja-shop__info">
-            <strong>Интерактивные разговорники</strong>
-            <span>Цифровые товары для практики.</span>
-          </div>
+          <div class="tja-shop__info"><strong>Тесты по грузинскому языку</strong></div>
           <div class="tja-shop__buy">
-            <span class="tja-shop__price tja-shop__price--ask">по запросу</span>
-            <a class="tja-cta tja-cta--red" data-order="Интерактивные разговорники" href="https://wa.me/995551160580" target="_blank" rel="noopener">Заказать</a>
+            <span class="tja-shop__price">8 500 ₽</span>
+            <a class="tja-cta tja-cta--red" href="https://tamarjoba.com/o/bc4681/" target="_blank" rel="noopener">Купить</a>
+          </div>
+        </li>
+        <li class="tja-shop__item">
+          <div class="tja-shop__info"><strong>Тесты на гражданство (комплект)</strong></div>
+          <div class="tja-shop__buy">
+            <span class="tja-shop__price">19 900 ₽</span>
+            <a class="tja-cta tja-cta--red" href="https://tamarjoba.com/o/2a7a1b/" target="_blank" rel="noopener">Купить</a>
+          </div>
+        </li>
+        <li class="tja-shop__item">
+          <div class="tja-shop__info"><strong>Рабочая тетрадь А1 (часть 1)</strong></div>
+          <div class="tja-shop__buy">
+            <span class="tja-shop__price">1 700 ₽</span>
+            <a class="tja-cta tja-cta--red" href="https://tamarjoba.com/o/ae2c90/" target="_blank" rel="noopener">Купить</a>
+          </div>
+        </li>
+        <li class="tja-shop__item">
+          <div class="tja-shop__info"><strong>Рабочая тетрадь А1 (часть 2)</strong></div>
+          <div class="tja-shop__buy">
+            <span class="tja-shop__price">1 700 ₽</span>
+            <a class="tja-cta tja-cta--red" href="https://tamarjoba.com/o/ae2c93/" target="_blank" rel="noopener">Купить</a>
+          </div>
+        </li>
+        <li class="tja-shop__item">
+          <div class="tja-shop__info"><strong>Рабочая тетрадь А1 (часть 3)</strong></div>
+          <div class="tja-shop__buy">
+            <span class="tja-shop__price">2 100 ₽</span>
+            <a class="tja-cta tja-cta--red" href="https://tamarjoba.com/o/bc56d0/" target="_blank" rel="noopener">Купить</a>
+          </div>
+        </li>
+        <li class="tja-shop__item">
+          <div class="tja-shop__info"><strong>Рабочая тетрадь А2 (часть 1)</strong></div>
+          <div class="tja-shop__buy">
+            <span class="tja-shop__price">2 100 ₽</span>
+            <a class="tja-cta tja-cta--red" href="https://tamarjoba.com/o/bc56d6/" target="_blank" rel="noopener">Купить</a>
+          </div>
+        </li>
+        <li class="tja-shop__item">
+          <div class="tja-shop__info"><strong>Прописи и материал для чтения</strong></div>
+          <div class="tja-shop__buy">
+            <span class="tja-shop__price">1 200 ₽</span>
+            <a class="tja-cta tja-cta--red" href="https://tamarjoba.com/o/7e66f3/" target="_blank" rel="noopener">Купить</a>
+          </div>
+        </li>
+        <li class="tja-shop__item">
+          <div class="tja-shop__info"><strong>Комплект игр 4 шт</strong></div>
+          <div class="tja-shop__buy">
+            <span class="tja-shop__price"><s>1 850 ₽</s> 1 100 ₽</span>
+            <a class="tja-cta tja-cta--red" href="https://tamarjoba.com/o/7e436b/" target="_blank" rel="noopener">Купить</a>
+          </div>
+        </li>
+        <li class="tja-shop__item">
+          <div class="tja-shop__info"><strong>Глагольные карточки для курса А2, А2+</strong></div>
+          <div class="tja-shop__buy">
+            <span class="tja-shop__price"><s>1 700 ₽</s> 1 100 ₽</span>
+            <a class="tja-cta tja-cta--red" href="https://tamarjoba.com/o/7e2de7/" target="_blank" rel="noopener">Купить</a>
           </div>
         </li>
       </ul>
@@ -1040,8 +1098,8 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
   <script src="promo.js?v=20261130i" defer></script>
   <script src="test-data.js?v=20261130i" defer></script>
-  <script src="akcii.js?v=20261214b" defer></script>
-  <script src="script.js?v=20261214b" defer></script>
+  <script src="akcii.js?v=20261214c" defer></script>
+  <script src="script.js?v=20261214c" defer></script>
 <a class="osb-bot" href="https://t.me/opensites_io?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A1%D0%BC%D0%BE%D1%82%D1%80%D1%8E%20%D0%BF%D1%80%D0%B8%D0%BC%D0%B5%D1%80%20%D1%81%D0%B0%D0%B9%D1%82%D0%B0%20%D0%B4%D0%BB%D1%8F%20%C2%ABTamarjoba%C2%BB%20%E2%80%94%20%D1%85%D0%BE%D1%87%D1%83%20%D1%82%D0%B0%D0%BA%D0%BE%D0%B9" target="_blank" rel="noopener"><span class="osb-in"><span>Сделано в <span class="osb-mark"><span class="osb-dot"></span>open-sites.io</span></span><span class="osb-cta">Написать нам →</span></span></a>
 <script src="https://crm.3.78.134.4.sslip.io/e.js" defer></script>
 </body>

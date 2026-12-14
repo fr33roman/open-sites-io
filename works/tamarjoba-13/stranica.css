@@ -223,3 +223,7 @@
 /* --- длинное грузинское слово в первом экране (8+ букв) не вылезает за край --- */
 .tja-ph__geo--long b { font-size: clamp(2.6rem, 5.4vw, 5.2rem); }
 .tja-ph__geo--xlong b { font-size: clamp(2.2rem, 3.8vw, 3.6rem); }
+
+/* 14.12 — влито из _stranicy/dop-2.css */
+/* dop-2 (помощник №2, 14.12): зачёркнутая старая цена у товаров со скидкой (magazin.html, раздел «Магазин»). */
+.tja-tovar__old { margin-left: 8px; font-weight: 500; color: var(--silver-dark); text-decoration: line-through; white-space: nowrap; }

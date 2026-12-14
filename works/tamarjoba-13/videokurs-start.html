@@ -18,8 +18,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Neucha&family=Noto+Serif+Georgian:wght@600;700&family=Open+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261214b">
-  <link rel="stylesheet" href="stranica.css?v=20261214b">
+  <link rel="stylesheet" href="styles.css?v=20261214c">
+  <link rel="stylesheet" href="stranica.css?v=20261214c">
 </head>
 <body class="tja-body">
 <style>
@@ -75,7 +75,6 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   </header>
 
   <main class="tja-main" id="tja-main">
-
     <section class="tja-ph">
       <div class="tja-wrap tja-ph__grid">
         <div class="tja-rv">
@@ -300,20 +299,15 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       <div class="tja-wrap">
         <div class="tja-sec__head">
           <h2 class="tja-h2">Записаться на обучение</h2>
-          <span class="tja-sec__tag">ответим в мессенджере</span>
+          <span class="tja-sec__tag">напишите нам в мессенджер</span>
         </div>
 
         <div class="tja-book-grid">
-          <form class="tja-form tja-spot" id="tja-booking-form" action="https://t.me/tamarjobasales" method="get" target="_blank">
+          <form class="tja-form tja-spot" id="tja-booking-form">
             <div class="tja-form__fields">
               <label class="tja-field">
                 <span class="tja-field__label">Имя</span>
-                <input class="tja-input" type="text" name="name" id="tja-inp-name" placeholder="Мария" required autocomplete="given-name">
-              </label>
-
-              <label class="tja-field">
-                <span class="tja-field__label">Телефон или ник</span>
-                <input class="tja-input" type="text" name="contact" id="tja-inp-contact" placeholder="+995 ... или @username" required>
+                <input class="tja-input" type="text" name="name" id="tja-inp-name" placeholder="Мария" autocomplete="given-name">
               </label>
 
               <label class="tja-field">
@@ -329,14 +323,6 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
                 </select>
               </label>
 
-              <label class="tja-field">
-                <span class="tja-field__label">Связь</span>
-                <select class="tja-input" name="channel" id="tja-select-channel">
-                  <option value="WhatsApp">WhatsApp</option>
-                  <option value="Telegram">Telegram</option>
-                  <option value="Звонок">Звонок</option>
-                </select>
-              </label>
             </div>
 
             <label class="tja-consent">
@@ -344,7 +330,11 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
               <span>Согласен на обработку данных</span>
             </label>
 
-            <button type="submit" class="tja-cta tja-cta--red" id="tja-submit-btn" disabled>Записаться</button>
+            <div class="tja-form__go">
+              <button type="submit" class="tja-cta tja-cta--red" id="tja-submit-btn" data-kanal="wa" disabled>Написать в WhatsApp <span aria-hidden="true">↗</span></button>
+              <button type="submit" class="tja-cta tja-cta--ghost" data-kanal="tg" disabled>Написать в Telegram <span aria-hidden="true">↗</span></button>
+            </div>
+            <p class="tja-note">Откроется переписка со школой с готовым сообщением — останется нажать «Отправить».</p>
 
             <div class="tja-form__ok" id="tja-form-ok" hidden role="status"></div>
           </form>
@@ -403,7 +393,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     </div>
   </footer>
 
-  <script src="script.js?v=20261214b" defer></script>
+  <script src="script.js?v=20261214c" defer></script>
 <a class="osb-bot" href="https://t.me/opensites_io?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A1%D0%BC%D0%BE%D1%82%D1%80%D1%8E%20%D0%BF%D1%80%D0%B8%D0%BC%D0%B5%D1%80%20%D1%81%D0%B0%D0%B9%D1%82%D0%B0%20%D0%B4%D0%BB%D1%8F%20%C2%ABTamarjoba%C2%BB%20%E2%80%94%20%D1%85%D0%BE%D1%87%D1%83%20%D1%82%D0%B0%D0%BA%D0%BE%D0%B9" target="_blank" rel="noopener"><span class="osb-in"><span>Сделано в <span class="osb-mark"><span class="osb-dot"></span>open-sites.io</span></span><span class="osb-cta">Написать нам →</span></span></a>
 <script src="https://crm.3.78.134.4.sslip.io/e.js" defer></script>
 </body>
